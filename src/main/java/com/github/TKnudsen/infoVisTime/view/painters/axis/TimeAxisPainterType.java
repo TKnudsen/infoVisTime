@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.painters.axis;
+package com.github.TKnudsen.infoVisTime.view.painters.axis;
 
 public enum TimeAxisPainterType {
 	TimeAxisPainterDiagonal, TimeStampCounterPainter, ImportantTimeStampsPainter

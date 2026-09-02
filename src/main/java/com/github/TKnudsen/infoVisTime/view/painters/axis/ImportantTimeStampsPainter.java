@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.painters.axis;
+package com.github.TKnudsen.infoVisTime.view.painters.axis;
 
 import java.awt.Font;
 import java.awt.FontMetrics;

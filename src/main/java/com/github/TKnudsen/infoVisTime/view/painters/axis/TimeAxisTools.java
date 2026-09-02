@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.painters.axis;
+package com.github.TKnudsen.infoVisTime.view.painters.axis;
 
 import com.github.TKnudsen.ComplexDataObject.data.time.TimeQuantization;
 import com.github.TKnudsen.infoVis.view.painters.axis.numerical.XAxisNumericalPainter;
