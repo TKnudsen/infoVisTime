@@ -68,6 +68,11 @@
 			<artifactId>info-vis</artifactId>
 			<version>0.1.0</version>
 		</dependency>
+		<dependency>
+			<groupId>de.javagl</groupId>
+			<artifactId>selection</artifactId>
+			<version>0.0.1</version>
+		</dependency>
 	</dependencies>
 
 	<build>
