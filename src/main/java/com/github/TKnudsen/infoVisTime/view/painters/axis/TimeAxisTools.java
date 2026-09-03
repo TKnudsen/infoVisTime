@@ -4,6 +4,13 @@ import com.github.TKnudsen.ComplexDataObject.data.time.TimeQuantization;
 import com.github.TKnudsen.infoVis.view.painters.axis.numerical.XAxisNumericalPainter;
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
+/**
+ * Factory helpers for constructing a time-appropriate x-axis painter, either
+ * for an explicit {@link TimeAxisPainterType} or a default choice derived
+ * from the interval's own width.
+ *
+ * @since 2026
+ */
 public class TimeAxisTools {
 
 	public static XAxisNumericalPainter<Long> initializeXAxisPainter(Long min, Long max,

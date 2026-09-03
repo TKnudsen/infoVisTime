@@ -58,7 +58,6 @@ public class TimeAxisPainterDiagonal extends AbstractTimeAxisPainter implements 
 
 		g2.setStroke(stroke);
 		g2.setFont(font);
-		// FontMetrics fm = g2.getFontMetrics();
 
 		double angle = -(Math.PI / 2) / (90.0 / (Math.min(fontAngle, 90.0))); // ;
 		int spaceHightBetweenAxisAndLegend = 5;
@@ -77,10 +76,6 @@ public class TimeAxisPainterDiagonal extends AbstractTimeAxisPainter implements 
 
 			// draw marker
 			g2.setColor(color);
-//			if (axisLineAlignment.equals(AxisLineAlignment.TOP))
-//				DisplayTools.drawLine(g2, x, rectangle.getMinY() + markerLineWidth, x, rectangle.getMinY());
-//			else
-//				DisplayTools.drawLine(g2, x, rectangle.getMaxY() - markerLineWidth, x, rectangle.getMaxY());
 			if (axisLineAlignment.equals(AxisLineAlignment.TOP))
 				DisplayTools.drawLine(g2, (float) x, (float) (rectangle.getMinY() + markerLineWidth), (float) x,
 						(float) rectangle.getMinY());
@@ -139,7 +134,6 @@ public class TimeAxisPainterDiagonal extends AbstractTimeAxisPainter implements 
 		this.markerPositionsWithLabels = new CopyOnWriteArrayList<Entry<Double, String>>();
 
 		double width = maxPixel - minPixel;
-//		double markerCount = Math.max(2, Math.abs(width) / (double) markerDistanceInPixels);
 
 		// first: find a suitable quantization
 		long suitableTimeInterval = (long) (Math.abs(getEndTime() - getStartTime()) / markerCount);

@@ -252,7 +252,6 @@ public class ImportantTimeStampsPainter extends AbstractTimeAxisPainter {
 
 		g2.setStroke(stroke);
 		g2.setFont(font);
-		// FontMetrics fm = g2.getFontMetrics();
 
 		if (markerPositionsWithLabels == null)
 			setAxisWorldCoordinates(rectangle.getMinX(), rectangle.getMaxX());
