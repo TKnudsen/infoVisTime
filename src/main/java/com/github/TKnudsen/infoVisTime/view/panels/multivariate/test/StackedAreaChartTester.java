@@ -5,10 +5,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.github.TKnudsen.infoVis.view.frames.SVGFrameTools;
+import com.github.TKnudsen.infoVis.view.interaction.handlers.MouseButton;
+import com.github.TKnudsen.infoVis.view.interaction.handlers.PanningOneAxisHandler;
+import com.github.TKnudsen.infoVis.view.interaction.handlers.ZoomingHandler;
 import com.github.TKnudsen.infoVis.view.tools.ColorTools;
 import com.github.TKnudsen.infoVisTime.view.panels.multivariate.StackedAreaChart;
 import com.github.TKnudsen.timeseries.data.dataGeneration.TimeSeriesGenerator;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
+import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
  * Manual demo for {@link StackedAreaChart}.
@@ -33,6 +37,19 @@ public class StackedAreaChartTester {
 		StackedAreaChart chart = new StackedAreaChart(bundle, colors);
 
 		SVGFrameTools.dropSVGFrame(chart, "StackedAreaChart Tester", 1200, 600);
+
+		// no mouse-driven pan/zoom built in -- attach it explicitly
+		long xMin = TimeSeriesTools.getMinStart(bundle);
+		long xMax = TimeSeriesTools.getMaxEnd(bundle);
+
+		PanningOneAxisHandler panningHandler = new PanningOneAxisHandler(xMin, xMax,
+				chart.getXPositionEncodingFunction(), MouseButton.RIGHT);
+		panningHandler.attachTo(chart);
+		panningHandler.addNumberIntervalListener(chart);
+
+		ZoomingHandler zoomingHandler = new ZoomingHandler(xMin, xMax, chart.getXPositionEncodingFunction());
+		zoomingHandler.attachTo(chart);
+		zoomingHandler.addNumberIntervalListener(chart);
 	}
 
 	/** {@code StackedAreaChartPainter} requires every value to be non-negative. */

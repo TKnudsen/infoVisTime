@@ -5,6 +5,9 @@ import java.awt.GridLayout;
 import javax.swing.JPanel;
 
 import com.github.TKnudsen.infoVis.view.frames.SVGFrameTools;
+import com.github.TKnudsen.infoVis.view.interaction.handlers.MouseButton;
+import com.github.TKnudsen.infoVis.view.interaction.handlers.PanningOneAxisHandler;
+import com.github.TKnudsen.infoVis.view.interaction.handlers.ZoomingHandler;
 import com.github.TKnudsen.infoVisTime.view.panels.univariate.HorizonGraphChart;
 import com.github.TKnudsen.infoVisTime.view.panels.univariate.MirroredHorizonGraphChart;
 import com.github.TKnudsen.timeseries.data.dataGeneration.TimeSeriesGenerator;
@@ -32,5 +35,21 @@ public class HorizonGraphChartTester {
 		panel.add(mirroredHorizonGraphChart);
 
 		SVGFrameTools.dropSVGFrame(panel, "HorizonGraphChart / MirroredHorizonGraphChart Tester", 1000, 300);
+
+		// neither chart has mouse-driven pan/zoom built in -- attach it to the
+		// first chart, keep both charts' intervals in sync
+		long xMin = timeSeries.getFirstTimestamp();
+		long xMax = timeSeries.getLastTimestamp();
+
+		PanningOneAxisHandler panningHandler = new PanningOneAxisHandler(xMin, xMax,
+				horizonGraphChart.getXPositionEncodingFunction(), MouseButton.RIGHT);
+		panningHandler.attachTo(horizonGraphChart);
+		panningHandler.addNumberIntervalListener(horizonGraphChart);
+		panningHandler.addNumberIntervalListener(mirroredHorizonGraphChart);
+
+		ZoomingHandler zoomingHandler = new ZoomingHandler(xMin, xMax, horizonGraphChart.getXPositionEncodingFunction());
+		zoomingHandler.attachTo(horizonGraphChart);
+		zoomingHandler.addNumberIntervalListener(horizonGraphChart);
+		zoomingHandler.addNumberIntervalListener(mirroredHorizonGraphChart);
 	}
 }
