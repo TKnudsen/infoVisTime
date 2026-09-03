@@ -174,6 +174,21 @@ public class ViewTransformationTools {
 			i++;
 		}
 
+		// The first/last aggregated point must stay exactly the series' true
+		// first/last screen position, not a cluster mean -- otherwise, whenever
+		// several trailing points land within one pixel of each other (routine
+		// for any reasonably dense series), the emitted "last" point sits short
+		// of chartRect.getMaxX(), and FillAreaTools' own right-edge handling
+		// never gets a point that actually reaches the edge to work with. That
+		// left a triangular unfilled gap at the chart's right edge, distinct
+		// from (and upstream of) the boundary comparison FillAreaTools itself
+		// already handles correctly.
+		if (!aggregatedScreenData.isEmpty() && !targetTimeSeriesScreenData.isEmpty()) {
+			aggregatedScreenData.set(0, targetTimeSeriesScreenData.get(0));
+			aggregatedScreenData.set(aggregatedScreenData.size() - 1,
+					targetTimeSeriesScreenData.get(targetTimeSeriesScreenData.size() - 1));
+		}
+
 		return aggregatedScreenData;
 	}
 
