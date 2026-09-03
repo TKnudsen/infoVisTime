@@ -1,0 +1,46 @@
+package com.github.TKnudsen.infoVisTime.view.panels.univariate;
+
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Paint;
+
+import com.github.TKnudsen.infoVisTime.view.painters.AreaChartPainter;
+import com.github.TKnudsen.infoVisTime.view.panels.TimeSeriesChart;
+import com.github.TKnudsen.timeseries.data.ITimeSeries;
+import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
+
+/**
+ * A {@link TimeSeriesChart} hosting a single {@link AreaChartPainter}.
+ *
+ * @since 2026
+ */
+public class AreaChart extends TimeSeriesChart {
+
+	/**
+	 *
+	 */
+	private static final long serialVersionUID = 1L;
+
+	private final AreaChartPainter painter;
+
+	public AreaChart(ITimeSeries<? extends Double> timeSeries, Color fillColor) {
+		super();
+
+		painter = new AreaChartPainter(timeSeries, fillColor);
+
+		initializeXAxisPainter(timeSeries.getFirstTimestamp(), timeSeries.getLastTimestamp());
+		initializeYAxisPainter(TimeSeriesTools.getMinValue(timeSeries), TimeSeriesTools.getMaxValue(timeSeries));
+
+		addChartPainter(painter, true, true);
+	}
+
+	@Override
+	public void setPaint(Paint paint) {
+		painter.setPaint(paint);
+	}
+
+	@Override
+	public void setStroke(BasicStroke stroke) {
+		painter.setStroke(stroke);
+	}
+}
