@@ -13,13 +13,13 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  *
  * <p>
  * Reference: Heer, J.; Kong, N. and Agrawala, M.: Sizing the Horizon: The
- * Effects of Chart Size and Layering on the Graphical Perception of Time
- * Series Visualizations. Proceedings of the SIGCHI Conference on Human
- * Factors in Computing Systems (CHI), ACM, 2009.
+ * Effects of Chart Size and Layering on the Graphical Perception of Time Series
+ * Visualizations. Proceedings of the SIGCHI Conference on Human Factors in
+ * Computing Systems (CHI), ACM, 2009.
  * </p>
  *
- * @version 1.0 ported to infoVisTime in 2026
- * @since 2009
+ * @version 1.1 revised in September 2026
+ * @since 2014
  */
 public class MirroredHorizonGraphPainter extends HorizonGraphPainter {
 
@@ -27,8 +27,7 @@ public class MirroredHorizonGraphPainter extends HorizonGraphPainter {
 		this(timeSeries, TimeSeriesTools.getMean(timeSeries), 3);
 	}
 
-	public MirroredHorizonGraphPainter(ITimeSeries<? extends Double> timeSeries, double originValue,
-			int layersCount) {
+	public MirroredHorizonGraphPainter(ITimeSeries<? extends Double> timeSeries, double originValue, int layersCount) {
 		super(timeSeries, originValue, layersCount, true);
 	}
 }

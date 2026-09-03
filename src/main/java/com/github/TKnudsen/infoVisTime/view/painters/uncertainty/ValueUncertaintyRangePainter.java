@@ -21,19 +21,18 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
  * </p>
  *
  * <p>
- * Unlike TimeSeriesLib's {@code ValueUncertaintyRangePainter} (which owned
- * its y-axis directly and widened it to cover both bounds automatically),
- * this class has no axis to widen -- axis ownership lives on the enclosing
- * panel now. <b>The caller is responsible for sizing the enclosing panel's
- * y-axis to cover {@code lowerBound}/{@code upperBound} as well as the main
- * series</b>, e.g. by taking the min/max across all three series before
- * constructing that panel.
+ * Unlike TimeSeriesLib's {@code ValueUncertaintyRangePainter} (which owned its
+ * y-axis directly and widened it to cover both bounds automatically), this
+ * class has no axis to widen -- axis ownership lives on the enclosing panel
+ * now. <b>The caller is responsible for sizing the enclosing panel's y-axis to
+ * cover {@code lowerBound}/{@code upperBound} as well as the main series</b>,
+ * e.g. by taking the min/max across all three series before constructing that
+ * panel.
  * </p>
  *
- * @version 1.0 ported to infoVisTime in 2026 -- the original TimeSeriesLib
- *          class carries no {@code @since}/copyright date of its own, and
- *          none of its package siblings do either, so no original year is
- *          claimed here
+ * @version 1.1 revised in September 2026 -- the original TimeSeriesLib class
+ *          carries no {@code @since}/copyright date of its own, and none of its
+ *          package siblings do either, so no original year is claimed here
  */
 public abstract class ValueUncertaintyRangePainter extends TimeSeriesPainter {
 
@@ -44,8 +43,7 @@ public abstract class ValueUncertaintyRangePainter extends TimeSeriesPainter {
 	protected List<Point2D> upperBoundPoints;
 
 	private ShapeAttributes lowerBoundShapeAttributes = new ShapeAttributes(Color.BLUE, DisplayTools.standardStroke);
-	private ShapeAttributes upperBoundShapeAttributes = new ShapeAttributes(Color.ORANGE,
-			DisplayTools.standardStroke);
+	private ShapeAttributes upperBoundShapeAttributes = new ShapeAttributes(Color.ORANGE, DisplayTools.standardStroke);
 
 	public ValueUncertaintyRangePainter(ITimeSeries<? extends Double> timeSeries,
 			ITimeSeries<? extends Double> lowerBound, ITimeSeries<? extends Double> upperBound) {

@@ -25,13 +25,12 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * <p>
  * A {@link TimeSeriesMultivariatePainter} that replaces the given
  * {@code timeSeriesBundle} with a derived 3-series band -- a lower quantile,
- * the mean, and an upper quantile, styled dashed/thick/dashed -- and
- * optionally shades the separate 25%/75% quartile region behind it. 1:1
- * replacement for TimeSeriesLib's
- * {@code TimeSeriesMultivariateQuantilesMeanPainter}.
+ * the mean, and an upper quantile, styled dashed/thick/dashed -- and optionally
+ * shades the separate 25%/75% quartile region behind it. 1:1 replacement for
+ * TimeSeriesLib's {@code TimeSeriesMultivariateQuantilesMeanPainter}.
  * </p>
  *
- * @version 1.0 ported to infoVisTime in 2026
+ * @version 1.1 revised in September 2026
  * @since 2016
  */
 public class TimeSeriesMultivariateQuantilesMeanPainter extends TimeSeriesMultivariatePainter {
@@ -126,8 +125,8 @@ public class TimeSeriesMultivariateQuantilesMeanPainter extends TimeSeriesMultiv
 	private static List<ITimeSeriesUnivariate> createQuantilesMeanTimeSeriesBundle(
 			List<ITimeSeriesUnivariate> timeSeriesInput, double quantil) {
 
-		ITimeSeriesUnivariate[] timeSeriesList = TimeSeriesTools.computeQuantilesQuartilesMeanTimeSeries(
-				timeSeriesInput, quantil);
+		ITimeSeriesUnivariate[] timeSeriesList = TimeSeriesTools
+				.computeQuantilesQuartilesMeanTimeSeries(timeSeriesInput, quantil);
 
 		List<ITimeSeriesUnivariate> bundle = new ArrayList<>();
 		bundle.add(timeSeriesList[0]); // lower quantile
@@ -139,14 +138,14 @@ public class TimeSeriesMultivariateQuantilesMeanPainter extends TimeSeriesMultiv
 
 	/**
 	 * The 25%/75% quartile pair, computed separately from the lower/mean/upper
-	 * quantile bundle above -- always at the 0.0-quantile call (i.e. genuinely
-	 * the first/third quartile, independent of {@code borderQuantiles}).
+	 * quantile bundle above -- always at the 0.0-quantile call (i.e. genuinely the
+	 * first/third quartile, independent of {@code borderQuantiles}).
 	 */
 	private static List<ITimeSeriesUnivariate> createQuartilesTimeSeriesBundle(
 			List<ITimeSeriesUnivariate> timeSeriesInput) {
 
-		ITimeSeriesUnivariate[] timeSeriesList = TimeSeriesTools.computeQuantilesQuartilesMeanTimeSeries(
-				timeSeriesInput, 0.0);
+		ITimeSeriesUnivariate[] timeSeriesList = TimeSeriesTools
+				.computeQuantilesQuartilesMeanTimeSeries(timeSeriesInput, 0.0);
 
 		List<ITimeSeriesUnivariate> bundle = new ArrayList<>();
 		bundle.add(timeSeriesList[1]); // lower quartile

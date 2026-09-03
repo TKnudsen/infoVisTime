@@ -27,9 +27,9 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * A {@link TimeSeriesMultivariatePainter} that draws {@code timeSeriesBundle}
  * as a stacked area chart: every original series' own line is replaced by its
  * cumulative sum with every series before it, so the band between two
- * consecutive cumulative lines visually represents one original series'
- * value, stacked on top of the ones before it. 1:1 replacement for
- * TimeSeriesLib's {@code StackedAreaLineChartPainter}.
+ * consecutive cumulative lines visually represents one original series' value,
+ * stacked on top of the ones before it. 1:1 replacement for TimeSeriesLib's
+ * {@code StackedAreaLineChartPainter}.
  * </p>
  *
  * <p>
@@ -40,14 +40,13 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  *
  * <p>
  * One difference from the original: {@code isFillAreas()}/{@code
- * setFillAreas(boolean)} are dropped. The original needed them because its
- * base class gated bundle-fill rendering behind a single {@code
- * fillTimeSeries} switch; {@link TimeSeriesMultivariatePainter} in this
- * library draws bundle fills unconditionally, so the switch has nothing left
- * to gate.
+ * setFillAreas(boolean)} are dropped. The original needed them because its base
+ * class gated bundle-fill rendering behind a single {@code
+ * fillTimeSeries} switch; {@link TimeSeriesMultivariatePainter} in this library
+ * draws bundle fills unconditionally, so the switch has nothing left to gate.
  * </p>
  *
- * @version 1.0 ported to infoVisTime in 2026
+ * @version 1.1 revised in September 2026
  * @since 2016
  */
 public class StackedAreaChartPainter extends TimeSeriesMultivariatePainter {
@@ -82,11 +81,11 @@ public class StackedAreaChartPainter extends TimeSeriesMultivariatePainter {
 	/**
 	 * Replaces {@code timeSeriesBundle} with its cumulative-sum transform: the
 	 * first entry becomes the full stack height (every series summed), the last
-	 * entry the smallest (the first original series alone). Drawing each
-	 * cumulative line and filling the band between consecutive ones (see
-	 * {@link #setRectangle}) then stacks each original series' own value on top
-	 * of the ones before it. The original-to-color mapping (each original
-	 * series keeps its own {@code colors} entry) survives the reversal: see
+	 * entry the smallest (the first original series alone). Drawing each cumulative
+	 * line and filling the band between consecutive ones (see
+	 * {@link #setRectangle}) then stacks each original series' own value on top of
+	 * the ones before it. The original-to-color mapping (each original series keeps
+	 * its own {@code colors} entry) survives the reversal: see
 	 * {@link #initializeBundleShapeAndFillAttributes}.
 	 */
 	private void initializeStackedTimeSeriesBundle() {
@@ -121,12 +120,12 @@ public class StackedAreaChartPainter extends TimeSeriesMultivariatePainter {
 	}
 
 	/**
-	 * The true peak of the full stack (every series summed) -- the first entry
-	 * of the already-computed stacked bundle, see
+	 * The true peak of the full stack (every series summed) -- the first entry of
+	 * the already-computed stacked bundle, see
 	 * {@link #initializeStackedTimeSeriesBundle}. The stack's floor is always 0
-	 * (see this class' non-negative value integrity criterion). Use both to
-	 * size the enclosing panel's y-axis exactly, rather than a looser bound
-	 * derived from each original series' own max.
+	 * (see this class' non-negative value integrity criterion). Use both to size
+	 * the enclosing panel's y-axis exactly, rather than a looser bound derived from
+	 * each original series' own max.
 	 */
 	public double getStackedMaxValue() {
 		return TimeSeriesTools.getMaxValue(timeSeriesBundle.get(0));
@@ -168,8 +167,7 @@ public class StackedAreaChartPainter extends TimeSeriesMultivariatePainter {
 			ITimeSeriesUnivariate ts = keyArray.get(i);
 			List<Point2D> currentPoints = timeSeriesBundlePoints.get(ts);
 
-			Path2D fillPath = lastPoints == null
-					? AreaFillPathTools.createFillPath(currentPoints, getChartRectangle())
+			Path2D fillPath = lastPoints == null ? AreaFillPathTools.createFillPath(currentPoints, getChartRectangle())
 					: AreaFillPathTools.createAreaFillPath(lastPoints, currentPoints, getChartRectangle());
 
 			FillAttributes fillAttributes = new FillAttributes();

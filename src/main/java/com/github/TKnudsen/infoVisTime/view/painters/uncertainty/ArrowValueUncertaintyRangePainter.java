@@ -13,8 +13,8 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
 /**
  * <p>
  * A {@link ValueUncertaintyRangePainter} that draws each bound as a straight
- * arrow from the main series' point to the bound's point at the same
- * timestamp, rather than as a connected line (see
+ * arrow from the main series' point to the bound's point at the same timestamp,
+ * rather than as a connected line (see
  * {@link LineChartValueUncertaintyRangePainter} for that alternative).
  * </p>
  *
@@ -22,8 +22,8 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
  * TimeSeriesLib's original drew a curved arrow via a legacy {@code
  * com.JB.toolsLib} geometry utility chain ({@code MathTools}/{@code
  * GeometryTools}) -- but its one real call site always passed a curve rate of
- * {@code 0}, i.e. always drew a straight arrow in practice. Reimplemented
- * here as a plain straight arrow with a standard triangular head, using only
+ * {@code 0}, i.e. always drew a straight arrow in practice. Reimplemented here
+ * as a plain straight arrow with a standard triangular head, using only
  * {@code java.awt.geom}/{@code Math}, rather than porting an unused curve
  * feature through a legacy dependency chain.
  * </p>
@@ -33,15 +33,14 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
  * {@code drawUpperBound} drew arrows to the <em>lower</em> bound's points
  * (using the upper bound's shape attributes), and {@code drawLowerBound} the
  * reverse -- {@link LineChartValueUncertaintyRangePainter}'s sibling
- * implementation (each method draws its own like-named bound) shows that was
- * a copy-paste mismatch, not intentional. Here each method draws its own
- * matching bound and shape attributes.
+ * implementation (each method draws its own like-named bound) shows that was a
+ * copy-paste mismatch, not intentional. Here each method draws its own matching
+ * bound and shape attributes.
  * </p>
  *
- * @version 1.0 ported to infoVisTime in 2026 -- the original TimeSeriesLib
- *          class carries no {@code @since}/copyright date of its own, and
- *          none of its package siblings do either, so no original year is
- *          claimed here
+ * @version 1.1 revised in September 2026 -- the original TimeSeriesLib class
+ *          carries no {@code @since}/copyright date of its own, and none of its
+ *          package siblings do either, so no original year is claimed here
  */
 public class ArrowValueUncertaintyRangePainter extends ValueUncertaintyRangePainter {
 

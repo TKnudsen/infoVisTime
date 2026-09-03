@@ -26,36 +26,36 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * Constructed against a representative (mean) series purely so the base
  * {@link TimeSeriesPainter} machinery (NaN handling, position encoding) has
  * something to initialize against; {@link #drawChart} replaces the inherited
- * line rendering with the box-plot grid entirely -- the representative
- * series itself is never drawn as a line.
+ * line rendering with the box-plot grid entirely -- the representative series
+ * itself is never drawn as a line.
  * </p>
  *
  * <p>
- * <b>Two real behavior differences from the original</b>, both consequences
- * of {@link TimeSeriesPainter} not owning an axis the way TimeSeriesLib's
+ * <b>Two real behavior differences from the original</b>, both consequences of
+ * {@link TimeSeriesPainter} not owning an axis the way TimeSeriesLib's
  * axis-owning painters did:
  * <ul>
  * <li>Bin boundaries are no longer aligned to the shared x-axis's own tick
  * marks (the original read {@code xAxisPainter.getMarkerPositionsWithLabels()}
- * to align bins with wherever the axis happened to place its labels). Bins
- * are instead spaced evenly across the chart rectangle's own pixel width,
- * sized close to {@link #getBarWidthMin()} -- independent of the axis's own
- * label placement, which this painter has no reference to at all.</li>
- * <li>The y-axis is no longer auto-widened to fit the computed box plots'
- * own max (the original mutated its owned y-axis painter directly). Use
+ * to align bins with wherever the axis happened to place its labels). Bins are
+ * instead spaced evenly across the chart rectangle's own pixel width, sized
+ * close to {@link #getBarWidthMin()} -- independent of the axis's own label
+ * placement, which this painter has no reference to at all.</li>
+ * <li>The y-axis is no longer auto-widened to fit the computed box plots' own
+ * max (the original mutated its owned y-axis painter directly). Use
  * {@link #getMaxValueAcrossBundle(List)} (and its {@code Min}/{@code
- * FirstTimestamp}/{@code LastTimestamp} siblings) to size the enclosing
- * panel's axes yourself before constructing it, the same way any other
- * composed {@link TimeSeriesPainter} caller does.</li>
+ * FirstTimestamp}/{@code LastTimestamp} siblings) to size the enclosing panel's
+ * axes yourself before constructing it, the same way any other composed
+ * {@link TimeSeriesPainter} caller does.</li>
  * </ul>
  * A third, minor difference: log-scale is no longer mirrored onto each box
  * plot's own encoding automatically -- {@link TimeSeriesPainter} has no
  * log-scale concept of its own to read in the first place (unlike the
- * axis-owning original), and this was unexercised in practice regardless
- * (zero real callers of the original class at the time of this port).
+ * axis-owning original), and this was unexercised in practice regardless (zero
+ * real callers of the original class at the time of this port).
  * </p>
  *
- * @version 1.0 ported to infoVisTime in 2026
+ * @version 1.1 revised in September 2026
  * @since 2016
  */
 public class TimeSeriesBoxPlotPainter extends TimeSeriesPainter {
@@ -174,9 +174,9 @@ public class TimeSeriesBoxPlotPainter extends TimeSeriesPainter {
 	}
 
 	/**
-	 * The earliest timestamp across every series in {@code timeSeriesBundle} --
-	 * use to size the enclosing panel's x-axis before constructing it, since
-	 * this painter no longer widens an axis it doesn't own.
+	 * The earliest timestamp across every series in {@code timeSeriesBundle} -- use
+	 * to size the enclosing panel's x-axis before constructing it, since this
+	 * painter no longer widens an axis it doesn't own.
 	 */
 	public static long getFirstTimestampAcrossBundle(List<ITimeSeriesUnivariate> timeSeriesBundle) {
 		long min = Long.MAX_VALUE;

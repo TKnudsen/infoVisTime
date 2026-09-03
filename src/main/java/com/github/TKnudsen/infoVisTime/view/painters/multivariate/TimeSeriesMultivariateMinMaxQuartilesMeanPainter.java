@@ -15,7 +15,7 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
  * {@code TimeSeriesMultivariateMinMaxQuartilesMeanPainter}.
  * </p>
  *
- * @version 1.0 ported to infoVisTime in 2026
+ * @version 1.1 revised in September 2026
  * @since 2016
  */
 public class TimeSeriesMultivariateMinMaxQuartilesMeanPainter extends TimeSeriesMultivariateQuantilesMeanPainter {

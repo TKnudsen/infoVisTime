@@ -21,18 +21,17 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
  * <p>
- * A {@link TimeSeriesPainter} for a main (representative) series accompanied
- * by an arbitrary bundle of secondary series drawn alongside it -- e.g. a
- * price series with several moving averages. 1:1 replacement for
- * TimeSeriesLib's {@code TimeSeriesMultivariatePainter}, with the differences
- * below.
+ * A {@link TimeSeriesPainter} for a main (representative) series accompanied by
+ * an arbitrary bundle of secondary series drawn alongside it -- e.g. a price
+ * series with several moving averages. 1:1 replacement for TimeSeriesLib's
+ * {@code TimeSeriesMultivariatePainter}, with the differences below.
  * </p>
  *
  * <p>
  * {@code representant} may be {@code null} (no single primary series, e.g.
- * several unrelated series charted together); a synthetic mean series is
- * then used internally purely so the base {@link TimeSeriesPainter} machinery
- * has something to initialize against, and is never drawn.
+ * several unrelated series charted together); a synthetic mean series is then
+ * used internally purely so the base {@link TimeSeriesPainter} machinery has
+ * something to initialize against, and is never drawn.
  * </p>
  *
  * <p>
@@ -40,27 +39,28 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * {@link TimeSeriesPainter} not owning an axis the way TimeSeriesLib's
  * axis-owning painters did:
  * <ul>
- * <li>Neither the representant nor the bundle auto-widens an axis this
- * painter doesn't own. Use {@link #getFirstTimestampAcrossBundle(List)} (and
- * its {@code Last}/{@code Min}/{@code Max} siblings) to size the enclosing
- * panel's axes yourself before constructing it -- when a representant is
- * present, size the axis to the representant alone (not the bundle union):
- * the original explicitly avoided widening beyond the representant, since
- * bundle series (e.g. moving averages) are typically cropped independently
- * and can differ from the representant by a few points, which would
- * otherwise leave a visible gap at the chart edge (see the original's own
- * note referencing {@code StockRSIChartPanelFactory
+ * <li>Neither the representant nor the bundle auto-widens an axis this painter
+ * doesn't own. Use {@link #getFirstTimestampAcrossBundle(List)} (and its
+ * {@code Last}/{@code Min}/{@code Max} siblings) to size the enclosing panel's
+ * axes yourself before constructing it -- when a representant is present, size
+ * the axis to the representant alone (not the bundle union): the original
+ * explicitly avoided widening beyond the representant, since bundle series
+ * (e.g. moving averages) are typically cropped independently and can differ
+ * from the representant by a few points, which would otherwise leave a visible
+ * gap at the chart edge (see the original's own note referencing
+ * {@code StockRSIChartPanelFactory
  * .createPriceChartWithMovingAverages}).</li>
  * <li>Draw order is fills-then-lines within each of the bundle and the
- * representant, but the representant's own optional fill band (rarely used;
- * off by default) now renders after the bundle's lines rather than before --
- * a minor z-order difference, a consequence of the representant's fill being
+ * representant, but the representant's own optional fill band (rarely used; off
+ * by default) now renders after the bundle's lines rather than before -- a
+ * minor z-order difference, a consequence of the representant's fill being
  * inseparable from its line/dot rendering in the base class's single
- * {@code drawChart} method (no separate fill-drawing hook exists any more).</li>
+ * {@code drawChart} method (no separate fill-drawing hook exists any
+ * more).</li>
  * </ul>
  * </p>
  *
- * @version 1.0 ported to infoVisTime in 2026
+ * @version 1.1 revised in September 2026
  * @since 2016
  */
 public class TimeSeriesMultivariatePainter extends TimeSeriesPainter {
@@ -112,8 +112,8 @@ public class TimeSeriesMultivariatePainter extends TimeSeriesPainter {
 			for (FillAttributes fillAttributes : timeSeriesBundleFillAttributes.get(ts))
 				FillAreaTools.updatePaths(fillAttributes, points, getChartRectangle(),
 						getYPositionEncodingFunction().getMinWorldValue().doubleValue(),
-						getYPositionEncodingFunction().getMaxWorldValue().doubleValue(),
-						getYPositionEncodingFunction(), false);
+						getYPositionEncodingFunction().getMaxWorldValue().doubleValue(), getYPositionEncodingFunction(),
+						false);
 		}
 	}
 
@@ -185,9 +185,9 @@ public class TimeSeriesMultivariatePainter extends TimeSeriesPainter {
 	}
 
 	/**
-	 * The earliest timestamp across every series in {@code timeSeriesBundle} --
-	 * use to size the enclosing panel's x-axis when there is no representant to
-	 * size it to instead (see this class's own Javadoc).
+	 * The earliest timestamp across every series in {@code timeSeriesBundle} -- use
+	 * to size the enclosing panel's x-axis when there is no representant to size it
+	 * to instead (see this class's own Javadoc).
 	 */
 	public static long getFirstTimestampAcrossBundle(List<ITimeSeriesUnivariate> timeSeriesBundle) {
 		long min = Long.MAX_VALUE;

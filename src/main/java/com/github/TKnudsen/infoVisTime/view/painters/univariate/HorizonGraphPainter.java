@@ -61,7 +61,7 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * </p>
  *
  * @version 1.0 ported to infoVisTime in 2026
- * @since 2009
+ * @since 2014
  */
 public class HorizonGraphPainter extends TimeSeriesPainter {
 

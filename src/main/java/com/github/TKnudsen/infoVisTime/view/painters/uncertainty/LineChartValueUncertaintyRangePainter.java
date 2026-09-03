@@ -10,15 +10,14 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
 /**
  * <p>
  * A {@link ValueUncertaintyRangePainter} that draws both bounds as ordinary
- * connected lines, same as the main series itself -- three lines on one
- * chart. 1:1 replacement for TimeSeriesLib's
+ * connected lines, same as the main series itself -- three lines on one chart.
+ * 1:1 replacement for TimeSeriesLib's
  * {@code LineChartValueUncertaintyRangePainter}.
  * </p>
  *
- * @version 1.0 ported to infoVisTime in 2026 -- the original TimeSeriesLib
- *          class carries no {@code @since}/copyright date of its own, and
- *          none of its package siblings do either, so no original year is
- *          claimed here
+ * @version 1.1 revised in September in 2026 -- the original TimeSeriesLib class
+ *          carries no {@code @since}/copyright date of its own, and none of its
+ *          package siblings do either, so no original year is claimed here
  */
 public class LineChartValueUncertaintyRangePainter extends ValueUncertaintyRangePainter {
 
@@ -40,8 +39,8 @@ public class LineChartValueUncertaintyRangePainter extends ValueUncertaintyRange
 	/**
 	 * Draws {@code points} as a connected line, delegating the clamp-and-bridge
 	 * segment algorithm to {@link #drawScreenPoints} -- same algorithm
-	 * {@link com.github.TKnudsen.infoVisTime.view.painters.TimeSeriesPainter}
-	 * uses for the main series, applied here to a bound series instead.
+	 * {@link com.github.TKnudsen.infoVisTime.view.painters.TimeSeriesPainter} uses
+	 * for the main series, applied here to a bound series instead.
 	 */
 	private void drawBoundLine(Graphics2D g2, List<Point2D> points, ShapeAttributes shapeAttributes) {
 		if (shapeAttributes == null || shapeAttributes.getColor() == null)
