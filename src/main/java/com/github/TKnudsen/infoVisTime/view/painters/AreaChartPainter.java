@@ -9,11 +9,10 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
  * <p>
  * A {@link TimeSeriesPainter} with its value-banded fill enabled by default
  * and kept in sync with the line color -- the "line chart with the area
- * beneath it filled in" variant. 1:1 replacement for TimeSeriesLib's
- * {@code AreaChart}.
+ * beneath it filled in" variant.
  * </p>
  *
- * @version 2.0 revised in September 2026
+ * @version 1.1 revised in September 2026
  * @since 2017
  */
 public class AreaChartPainter extends TimeSeriesPainter {

@@ -29,8 +29,6 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * own slice clamp to that layer's edge, so overlapping opaque, differently
  * colored layers (drawn back-to-front, outermost last) fold large excursions
  * into repeated saturated bands rather than requiring more vertical space.
- * 1:1 replacement for TimeSeriesLib's {@code HorizonGraph}, with the
- * differences below.
  * </p>
  *
  * <p>
@@ -39,8 +37,8 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  *
  * <p>
  * <b>Real differences from the original</b>, all consequences of
- * {@link TimeSeriesPainter} not owning an axis the way TimeSeriesLib's
- * axis-owning painters did:
+ * {@link TimeSeriesPainter} not owning an axis the way axis-owning painters
+ * used to:
  * <ul>
  * <li>No x-axis-type selection ({@code TimeAxisPainterType}) or zoom/pan
  * ({@code IPanning}/{@code IZooming}) -- both were about managing an owned
@@ -60,7 +58,7 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * </ul>
  * </p>
  *
- * @version 1.0 ported to infoVisTime in 2026
+ * @version 1.1 revised in September 2026
  * @since 2014
  */
 public class HorizonGraphPainter extends TimeSeriesPainter {

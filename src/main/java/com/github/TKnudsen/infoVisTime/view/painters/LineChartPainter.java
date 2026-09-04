@@ -7,7 +7,7 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
  * {@link TimeSeriesPainter} already draws a connected line by default --
  * this class exists so "a line chart" has its own name to construct and
  * refer to, matching {@link AreaChartPainter}'s standing as a named chart
- * type. 1:1 replacement for TimeSeriesLib's {@code LineChartTimeSeriesPainter}.
+ * type.
  * </p>
  *
  * @version 1.1 revised in September 2026

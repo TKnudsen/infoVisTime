@@ -11,13 +11,11 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
  * <p>
  * A {@link ValueUncertaintyRangePainter} that draws both bounds as ordinary
  * connected lines, same as the main series itself -- three lines on one chart.
- * 1:1 replacement for TimeSeriesLib's
- * {@code LineChartValueUncertaintyRangePainter}.
  * </p>
  *
- * @version 1.1 revised in September in 2026 -- the original TimeSeriesLib class
- *          carries no {@code @since}/copyright date of its own, and none of its
- *          package siblings do either, so no original year is claimed here
+ * @version 1.1 revised in September 2026 -- the original class carries no
+ *          {@code @since}/copyright date of its own, and none of its package
+ *          siblings do either, so no original year is claimed here
  */
 public class LineChartValueUncertaintyRangePainter extends ValueUncertaintyRangePainter {
 

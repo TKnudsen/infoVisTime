@@ -7,8 +7,7 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * <p>
  * A {@link HorizonGraphPainter} with negative layers folded onto the same
  * vertical space as positive ones (color alone, not position, distinguishes
- * sign) rather than growing into their own space below the origin. 1:1
- * replacement for TimeSeriesLib's {@code MirroredHorizonGraph}.
+ * sign) rather than growing into their own space below the origin.
  * </p>
  *
  * <p>

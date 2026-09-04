@@ -40,8 +40,8 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * the timestamp and whole-series granularity respectively.
  * </p>
  *
- * @version 1.06
- * @since 2016
+ * @version 3.1 revised in September 2026
+ * @since 2009
  */
 public class TimeSeriesPainter extends ChartPainter
 		implements IXPositionEncoding, IVisualAggregationX, IYPositionEncoding, ISizeEncoding<Point2D>, ITooltip {
@@ -316,16 +316,16 @@ public class TimeSeriesPainter extends ChartPainter
 
 	/**
 	 * Draws {@code points} as a connected line ({@code drawPath}) or discrete
-	 * segments, clamped to the chart rectangle: a segment is skipped only when
-	 * both endpoints fall outside the rectangle on the same side; one that
-	 * partially crosses the boundary is clamped and drawn, and a path broken by
-	 * a skipped segment resumes with a fresh {@code moveTo} rather than jumping
-	 * diagonally across the gap. Shared by every painter in this package that
-	 * draws a screen-mapped series as a line -- the sole line-drawing algorithm,
-	 * used here for the main series and by auxiliary-series painters (a
-	 * multivariate bundle's secondary series, an uncertainty band's bounds) for
-	 * theirs. Per-point dots are drawn by the caller, not here -- dot sizing is
-	 * instance/context-specific (see this class's own {@link #drawChart}).
+	 * segments, clamped to the chart rectangle: a segment is skipped only when both
+	 * endpoints fall outside the rectangle on the same side; one that partially
+	 * crosses the boundary is clamped and drawn, and a path broken by a skipped
+	 * segment resumes with a fresh {@code moveTo} rather than jumping diagonally
+	 * across the gap. Shared by every painter in this package that draws a
+	 * screen-mapped series as a line -- the sole line-drawing algorithm, used here
+	 * for the main series and by auxiliary-series painters (a multivariate bundle's
+	 * secondary series, an uncertainty band's bounds) for theirs. Per-point dots
+	 * are drawn by the caller, not here -- dot sizing is instance/context-specific
+	 * (see this class's own {@link #drawChart}).
 	 */
 	protected void drawScreenPoints(Graphics2D g2, List<Point2D> points, Paint paint, Stroke lineStroke,
 			boolean drawPath) {
@@ -467,12 +467,11 @@ public class TimeSeriesPainter extends ChartPainter
 	}
 
 	/**
-	 * Read-only access to the full x position encoding function -- for
-	 * subclasses that need more than {@link #getXPixelValue}'s single-value
-	 * mapping, e.g. inverse-mapping a pixel range back to world values, or
-	 * reading the encoding's current world min/max (see
-	 * {@code multivariate.TimeSeriesBoxPlotPainter}, which bins by pixel range
-	 * rather than by a fixed timestamp step).
+	 * Read-only access to the full x position encoding function -- for subclasses
+	 * that need more than {@link #getXPixelValue}'s single-value mapping, e.g.
+	 * inverse-mapping a pixel range back to world values, or reading the encoding's
+	 * current world min/max (see {@code multivariate.TimeSeriesBoxPlotPainter},
+	 * which bins by pixel range rather than by a fixed timestamp step).
 	 */
 	protected final IPositionEncodingFunction getXPositionEncodingFunction() {
 		return this.xPositionEncodingFunction;

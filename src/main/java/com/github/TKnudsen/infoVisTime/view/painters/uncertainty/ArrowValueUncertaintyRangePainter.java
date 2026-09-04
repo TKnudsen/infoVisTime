@@ -19,13 +19,12 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
  * </p>
  *
  * <p>
- * TimeSeriesLib's original drew a curved arrow via a legacy {@code
- * com.JB.toolsLib} geometry utility chain ({@code MathTools}/{@code
- * GeometryTools}) -- but its one real call site always passed a curve rate of
- * {@code 0}, i.e. always drew a straight arrow in practice. Reimplemented here
- * as a plain straight arrow with a standard triangular head, using only
- * {@code java.awt.geom}/{@code Math}, rather than porting an unused curve
- * feature through a legacy dependency chain.
+ * The original drew a curved arrow via a legacy geometry utility chain -- but
+ * its one real call site always passed a curve rate of {@code 0}, i.e. always
+ * drew a straight arrow in practice. Reimplemented here as a plain straight
+ * arrow with a standard triangular head, using only {@code java.awt.geom}/
+ * {@code Math}, rather than porting an unused curve feature through a legacy
+ * dependency chain.
  * </p>
  *
  * <p>
@@ -38,9 +37,9 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
  * bound and shape attributes.
  * </p>
  *
- * @version 1.1 revised in September 2026 -- the original TimeSeriesLib class
- *          carries no {@code @since}/copyright date of its own, and none of its
- *          package siblings do either, so no original year is claimed here
+ * @version 1.1 revised in September 2026 -- the original class carries no
+ *          {@code @since}/copyright date of its own, and none of its package
+ *          siblings do either, so no original year is claimed here
  */
 public class ArrowValueUncertaintyRangePainter extends ValueUncertaintyRangePainter {
 

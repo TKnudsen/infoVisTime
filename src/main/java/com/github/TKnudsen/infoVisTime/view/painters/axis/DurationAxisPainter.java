@@ -17,8 +17,7 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * </p>
  *
  * <p>
- * This is the counterpart to
- * {@code com.JB.timeseries.view.painters.axis.AbstractTimeAxisPainter} and its
+ * This is the counterpart to {@link AbstractTimeAxisPainter} and its
  * subclasses ({@code ImportantTimeStampsPainter}, {@code TimeAxisPainterDiagonal},
  * etc.), which format their {@code long} values as absolute calendar
  * timestamps ({@link java.time.Instant} semantics, via {@code new
