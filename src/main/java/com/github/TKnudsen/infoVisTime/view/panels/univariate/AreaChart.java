@@ -43,4 +43,9 @@ public class AreaChart extends TimeSeriesChart {
 	public void setStroke(BasicStroke stroke) {
 		painter.setStroke(stroke);
 	}
+
+	/** The value the fill is drawn down (or up) to, instead of the chart floor. */
+	public void setFillLevelMin(double fillLevelMin) {
+		painter.setFillLevelMin(fillLevelMin);
+	}
 }
