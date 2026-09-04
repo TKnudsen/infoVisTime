@@ -1,39 +1,39 @@
-package com.github.TKnudsen.infoVisTime.view.panels.multivariate;
+package com.github.TKnudsen.infoVisTime.view.panels.bundle;
 
 import java.awt.Stroke;
 import java.util.List;
 
-import com.github.TKnudsen.infoVisTime.view.painters.multivariate.TimeSeriesMultivariateQuantilesMeanPainter;
+import com.github.TKnudsen.infoVisTime.view.painters.bundle.TimeSeriesBundleQuantilesMeanPainter;
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * A {@link TimeSeriesMultivariatePainterChart} hosting a single
- * {@link TimeSeriesMultivariateQuantilesMeanPainter}.
+ * A {@link TimeSeriesBundleRepresentantChart} hosting a single
+ * {@link TimeSeriesBundleQuantilesMeanPainter}.
  *
  * @since 2026
  */
-public class TimeSeriesMultivariateQuantilesMeanChart extends TimeSeriesMultivariatePainterChart {
+public class TimeSeriesBundleQuantilesMeanChart extends TimeSeriesBundleRepresentantChart {
 
 	/**
 	 *
 	 */
 	private static final long serialVersionUID = 1L;
 
-	protected final TimeSeriesMultivariateQuantilesMeanPainter quantilesMeanPainter;
+	protected final TimeSeriesBundleQuantilesMeanPainter quantilesMeanPainter;
 
-	public TimeSeriesMultivariateQuantilesMeanChart(ITimeSeriesUnivariate representant,
+	public TimeSeriesBundleQuantilesMeanChart(ITimeSeriesUnivariate representant,
 			List<ITimeSeriesUnivariate> timeSeriesBundle, double borderQuantiles) {
-		this(new TimeSeriesMultivariateQuantilesMeanPainter(representant, timeSeriesBundle, borderQuantiles),
+		this(new TimeSeriesBundleQuantilesMeanPainter(representant, timeSeriesBundle, borderQuantiles),
 				representant, timeSeriesBundle);
 	}
 
-	public TimeSeriesMultivariateQuantilesMeanChart(ITimeSeriesUnivariate representant,
+	public TimeSeriesBundleQuantilesMeanChart(ITimeSeriesUnivariate representant,
 			ITimeSeriesMultivariate timeSeriesMultivariate, double borderQuantiles) {
 		this(representant, timeSeriesMultivariate.getTimeSeriesList(), borderQuantiles);
 	}
 
-	protected TimeSeriesMultivariateQuantilesMeanChart(TimeSeriesMultivariateQuantilesMeanPainter painter,
+	protected TimeSeriesBundleQuantilesMeanChart(TimeSeriesBundleQuantilesMeanPainter painter,
 			ITimeSeriesUnivariate representant, List<ITimeSeriesUnivariate> timeSeriesBundle) {
 		super(painter, representant, timeSeriesBundle);
 

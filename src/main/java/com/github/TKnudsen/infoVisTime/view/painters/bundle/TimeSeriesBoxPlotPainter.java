@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.view.painters.multivariate;
+package com.github.TKnudsen.infoVisTime.view.painters.bundle;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -18,8 +18,7 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * A multivariate {@link TimeSeriesPainter}: draws one vertical box plot per
  * time bin, each summarizing the distribution of {@code timeSeriesBundle}'s
  * values falling in that bin -- a row of box plots along the time axis rather
- * than a line. 1:1 replacement for TimeSeriesLib's
- * {@code TimeSeriesListBoxPlotPainter}, with the differences below.
+ * than a line. With the differences below.
  * </p>
  *
  * <p>
@@ -32,8 +31,8 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  *
  * <p>
  * <b>Two real behavior differences from the original</b>, both consequences of
- * {@link TimeSeriesPainter} not owning an axis the way TimeSeriesLib's
- * axis-owning painters did:
+ * {@link TimeSeriesPainter} not owning an axis the way axis-owning painters
+ * used to:
  * <ul>
  * <li>Bin boundaries are no longer aligned to the shared x-axis's own tick
  * marks (the original read {@code xAxisPainter.getMarkerPositionsWithLabels()}

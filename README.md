@@ -34,7 +34,7 @@ For a single time series (`ITimeSeriesUnivariate`/`ITimeSeries<? extends Double>
 |---|---|---|---|
 | `TimeSeriesPainter` | -- | -- | Base line/dot/fill painter; no selection. |
 | `TimeSeriesPainterWithPointSelection` | `TimeSeriesUnivariateChart` | `TimeSeriesUnivariateChartTester` | The standard single-series chart, with timestamp-level selection. |
-| `TimeSeriesPainterWithSeriesSelection` | (used inside `TimeSeriesMultivariateChartWithSeriesSelection`) | -- | Whole-series selection; only meaningful when several such painters share one bundle chart. |
+| `TimeSeriesPainterWithSeriesSelection` | (used inside `TimeSeriesBundleChartWithSeriesSelection`) | -- | Whole-series selection; only meaningful when several such painters share one bundle chart. |
 | `AreaChartPainter` | `AreaChart` | `AreaChartTester` | A line with its value-banded fill enabled by default. |
 | `LineChartPainter` | `LineChart` | `LineChartTester` | A plain named line-chart type -- `TimeSeriesPainter` already draws a line; this just gives "line chart" its own class to construct. |
 | `HorizonGraphPainter` | `HorizonGraphChart` | `HorizonGraphChartTester` | Folds large excursions into repeated, differently colored horizontal bands instead of needing more vertical space (Reijner, 2008). |
@@ -57,27 +57,34 @@ so grouped here rather than under multivariate.
 | `ArrowValueUncertaintyRangePainter` | `ArrowValueUncertaintyRangeChart` | `ArrowValueUncertaintyRangeChartTester` | Each bound drawn as a straight arrow from the main point to the bound point at the same timestamp. |
 | `LineChartValueUncertaintyRangePainter` | `LineChartValueUncertaintyRangeChart` | `LineChartValueUncertaintyRangeChartTester` | Both bounds drawn as ordinary connected lines -- three lines on one chart. |
 
-## Multivariate time series
+## Bundle time series
 
-For a bundle of time series (`List<ITimeSeriesUnivariate>` or `ITimeSeriesMultivariate`).
+For a bundle of time series (`List<ITimeSeriesUnivariate>`, or `ITimeSeriesMultivariate` as a
+convenience constructor overload that's unwrapped to the same list -- none of this package
+does genuine joint/correlated multivariate analysis, it's bundle-of-univariate-series
+processing throughout, which is why the package is named `bundle`, not `multivariate`).
 
 | Painter | Chart | Tester | What it draws |
 |---|---|---|---|
-| `TimeSeriesMultivariatePainter` | `TimeSeriesMultivariatePainterChart` | `TimeSeriesMultivariatePainterChartTester` | An optional representant series plus a supporting bundle (e.g. moving averages), with per-series fills and shape attributes. |
-| `TimeSeriesMultivariateQuantilesMeanPainter` | `TimeSeriesMultivariateQuantilesMeanChart` | `TimeSeriesMultivariateQuantilesMeanChartTester` | Derives a lower-quantile/mean/upper-quantile 3-line band from the bundle, with an optional shaded 25/75% quartile region. |
-| `TimeSeriesMultivariateMinMaxQuartilesMeanPainter` | `TimeSeriesMultivariateMinMaxQuartilesMeanChart` | `TimeSeriesMultivariateMinMaxQuartilesMeanChartTester` | The quantiles-mean painter pinned to min/mean/max, with quartile shading always on. |
+| `TimeSeriesBundlePainter` | `TimeSeriesBundleRepresentantChart` | `TimeSeriesBundleRepresentantChartTester` | An optional representant series plus a supporting bundle (e.g. moving averages), with per-series fills and shape attributes. |
+| `TimeSeriesBundleQuantilesMeanPainter` | `TimeSeriesBundleQuantilesMeanChart` | `TimeSeriesBundleQuantilesMeanChartTester` | Derives a lower-quantile/mean/upper-quantile 3-line band from the bundle, with an optional shaded 25/75% quartile region. |
+| `TimeSeriesBundleMinMaxQuartilesMeanPainter` | `TimeSeriesBundleMinMaxQuartilesMeanChart` | `TimeSeriesBundleMinMaxQuartilesMeanChartTester` | The quantiles-mean painter pinned to min/mean/max, with quartile shading always on. |
 | `TimeSeriesBoxPlotPainter` | `TimeSeriesBoxPlotChart` | `TimeSeriesBoxPlotChartTester` | One vertical box plot per time bin, summarizing the bundle's value distribution over time instead of drawing individual lines. |
 | `StackedAreaChartPainter` | `StackedAreaChart` | `StackedAreaChartTester` | Each series' cumulative sum stacked on top of the ones before it -- a classic stacked area chart. Requires non-negative values. |
 
-`TimeSeriesMultivariateChart` is a different kind of multivariate chart: rather than one
+`TimeSeriesBundleChart` is a different kind of bundle chart: rather than one
 composite painter, it draws one independent, individually selectable
 `TimeSeriesPainterWithPointSelection` per series in the bundle -- useful when every series
 should remain its own selectable entity rather than being folded into a derived summary.
-`TimeSeriesMultivariateChartWithPointSelection` and
-`TimeSeriesMultivariateChartWithSeriesSelection` add selection at the timestamp and
+`TimeSeriesBundleChartWithPointSelection` and
+`TimeSeriesBundleChartWithSeriesSelection` add selection at the timestamp and
 whole-series granularity respectively, with matching testers
-(`TimeSeriesMultivariateChartWithPointSelectionTester`/
-`TimeSeriesMultivariateChartWithSeriesSelectionTester`).
+(`TimeSeriesBundleChartWithPointSelectionTester`/
+`TimeSeriesBundleChartWithSeriesSelectionTester`).
+
+`TimeSeriesJuxtaposedChart` (`view.panels.bundle.juxtaposed`) lays out one `LineChart` per
+series in a bundle, one row below another, sharing a joint x-axis world range so a given
+pixel column represents the same point in time in every row.
 
 ## Axis painters and shared tools
 

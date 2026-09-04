@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.view.painters.multivariate;
+package com.github.TKnudsen.infoVisTime.view.painters.bundle;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -23,17 +23,16 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
  * <p>
- * A {@link TimeSeriesMultivariatePainter} that replaces the given
+ * A {@link TimeSeriesBundlePainter} that replaces the given
  * {@code timeSeriesBundle} with a derived 3-series band -- a lower quantile,
  * the mean, and an upper quantile, styled dashed/thick/dashed -- and optionally
- * shades the separate 25%/75% quartile region behind it. 1:1 replacement for
- * TimeSeriesLib's {@code TimeSeriesMultivariateQuantilesMeanPainter}.
+ * shades the separate 25%/75% quartile region behind it.
  * </p>
  *
  * @version 1.1 revised in September 2026
  * @since 2016
  */
-public class TimeSeriesMultivariateQuantilesMeanPainter extends TimeSeriesMultivariatePainter {
+public class TimeSeriesBundleQuantilesMeanPainter extends TimeSeriesBundlePainter {
 
 	private final List<ITimeSeriesUnivariate> originalTimeSeriesBundle;
 	private final double borderQuantiles;
@@ -45,7 +44,7 @@ public class TimeSeriesMultivariateQuantilesMeanPainter extends TimeSeriesMultiv
 	private Color quartilesFillPathColor;
 	private Stroke meanPaintStroke = DisplayTools.thickStroke;
 
-	public TimeSeriesMultivariateQuantilesMeanPainter(ITimeSeriesUnivariate representant,
+	public TimeSeriesBundleQuantilesMeanPainter(ITimeSeriesUnivariate representant,
 			List<ITimeSeriesUnivariate> timeSeriesBundle, double borderQuantiles) {
 		super(representant, timeSeriesBundle);
 
@@ -53,9 +52,12 @@ public class TimeSeriesMultivariateQuantilesMeanPainter extends TimeSeriesMultiv
 		this.borderQuantiles = borderQuantiles;
 
 		initializeQuantilesMeanPainter();
+
+		if (showQuartiles)
+			refreshQuartileBundleVisualization();
 	}
 
-	public TimeSeriesMultivariateQuantilesMeanPainter(ITimeSeriesUnivariate representant,
+	public TimeSeriesBundleQuantilesMeanPainter(ITimeSeriesUnivariate representant,
 			ITimeSeriesMultivariate timeSeriesMultivariate, double borderQuantiles) {
 		this(representant, timeSeriesMultivariate.getTimeSeriesList(), borderQuantiles);
 	}
@@ -122,7 +124,8 @@ public class TimeSeriesMultivariateQuantilesMeanPainter extends TimeSeriesMultiv
 		}
 	}
 
-	private static List<ITimeSeriesUnivariate> createQuantilesMeanTimeSeriesBundle(
+	/** Protected so {@link TimeSeriesBundleMultipleQuantilesMeanPainter} can reuse it per sub-bundle. */
+	protected static List<ITimeSeriesUnivariate> createQuantilesMeanTimeSeriesBundle(
 			List<ITimeSeriesUnivariate> timeSeriesInput, double quantil) {
 
 		ITimeSeriesUnivariate[] timeSeriesList = TimeSeriesTools

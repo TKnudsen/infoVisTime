@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.view.panels.multivariate;
+package com.github.TKnudsen.infoVisTime.view.panels.bundle;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -20,14 +20,14 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * A {@link TimeSeriesChart} hosting one independent, individually selectable
  * {@link TimeSeriesPainterWithPointSelection} per series in a bundle -- not a
  * representant-plus-supporting-bundle composition with fills (see
- * {@link com.github.TKnudsen.infoVisTime.view.panels.multivariate.TimeSeriesMultivariatePainterChart}
+ * {@link com.github.TKnudsen.infoVisTime.view.panels.bundle.TimeSeriesBundleRepresentantChart}
  * for that). No selection at the whole-chart level; see
- * {@link TimeSeriesMultivariateChartWithPointSelection}/
- * {@link TimeSeriesMultivariateChartWithSeriesSelection} for that.
+ * {@link TimeSeriesBundleChartWithPointSelection}/
+ * {@link TimeSeriesBundleChartWithSeriesSelection} for that.
  *
  * @since 2026
  */
-public class TimeSeriesMultivariateChart extends TimeSeriesChart {
+public class TimeSeriesBundleChart extends TimeSeriesChart {
 
 	/**
 	 *
@@ -36,13 +36,13 @@ public class TimeSeriesMultivariateChart extends TimeSeriesChart {
 
 	protected Map<ITimeSeriesUnivariate, TimeSeriesPainter> timeSeriesViewTransformation;
 
-	public TimeSeriesMultivariateChart(List<ITimeSeriesUnivariate> timeSeriesBundle) {
+	public TimeSeriesBundleChart(List<ITimeSeriesUnivariate> timeSeriesBundle) {
 		super();
 
 		Objects.requireNonNull(timeSeriesBundle, "timeSeriesBundle must not be null");
 
 		if (timeSeriesBundle.stream().anyMatch(ts -> ts == null || ts.isEmpty()))
-			throw new IllegalArgumentException("TimeSeriesMultivariateChart: time series must not be null or empty");
+			throw new IllegalArgumentException("TimeSeriesBundleChart: time series must not be null or empty");
 
 		initializeXAxisPainter(TimeSeriesTools.getMinStart(timeSeriesBundle),
 				TimeSeriesTools.getMaxEnd(timeSeriesBundle));

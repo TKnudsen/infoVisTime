@@ -11,6 +11,7 @@ import com.github.TKnudsen.ComplexDataObject.data.interval.NumberInterval;
 import com.github.TKnudsen.infoVis.view.interaction.event.NumberIntervalChangeListener;
 import com.github.TKnudsen.infoVis.view.interaction.event.NumberIntervalChangedEvent;
 import com.github.TKnudsen.infoVis.view.painters.axis.numerical.YAxisNumericalPainter;
+import com.github.TKnudsen.infoVis.view.painters.string.TitlePainter;
 import com.github.TKnudsen.infoVis.view.panels.axis.XYNumericalChartPanel;
 
 /**
@@ -55,7 +56,7 @@ import com.github.TKnudsen.infoVis.view.panels.axis.XYNumericalChartPanel;
  * {@code IShapeSelection}/{@code IClickSelection}/{@code ISelectionVisualizer}
  * are NOT declared here, since not every time-series chart has (or should
  * have) a selection story of its own -- {@link
- * com.github.TKnudsen.infoVisTime.view.panels.multivariate.TimeSeriesMultivariateChart}
+ * com.github.TKnudsen.infoVisTime.view.panels.bundle.TimeSeriesBundleChart}
  * is a real example: its base (no-selection) variant has none, and only its
  * {@code WithPointSelection}/{@code WithSeriesSelection} subclasses add them,
  * each wired to what it actually manages. A subclass that wants selection
@@ -74,6 +75,8 @@ public abstract class TimeSeriesChart extends XYNumericalChartPanel<Long, Double
 	private static final long serialVersionUID = -7273395732755262504L;
 
 	private final List<NumberIntervalChangeListener> timeIntervalListeners = new CopyOnWriteArrayList<>();
+
+	private TitlePainter titlePainter;
 
 	protected TimeSeriesChart() {
 		setBackground(null);
@@ -103,6 +106,22 @@ public abstract class TimeSeriesChart extends XYNumericalChartPanel<Long, Double
 		xAxisPainter.setFontColor(color);
 		yAxisPainter.setPaint(color);
 		yAxisPainter.setFontColor(color);
+	}
+
+	/**
+	 * A chart title, overlaid on top of the chart's own content. Off by default;
+	 * calling this creates and layers a {@link TitlePainter} on first use.
+	 */
+	public String getTitle() {
+		return titlePainter == null ? null : titlePainter.getData();
+	}
+
+	public void setTitle(String title) {
+		if (titlePainter == null) {
+			titlePainter = new TitlePainter(title);
+			addChartPainter(titlePainter, false, false);
+		} else
+			titlePainter.setData(title);
 	}
 
 	@Override

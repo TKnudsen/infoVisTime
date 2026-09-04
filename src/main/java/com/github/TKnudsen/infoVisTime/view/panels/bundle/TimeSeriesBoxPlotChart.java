@@ -1,10 +1,10 @@
-package com.github.TKnudsen.infoVisTime.view.panels.multivariate;
+package com.github.TKnudsen.infoVisTime.view.panels.bundle;
 
 import java.awt.BasicStroke;
 import java.awt.Paint;
 import java.util.List;
 
-import com.github.TKnudsen.infoVisTime.view.painters.multivariate.TimeSeriesBoxPlotPainter;
+import com.github.TKnudsen.infoVisTime.view.painters.bundle.TimeSeriesBoxPlotPainter;
 import com.github.TKnudsen.infoVisTime.view.panels.TimeSeriesChart;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 

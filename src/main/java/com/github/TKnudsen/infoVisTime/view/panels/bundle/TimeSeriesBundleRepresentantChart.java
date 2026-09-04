@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.view.panels.multivariate;
+package com.github.TKnudsen.infoVisTime.view.panels.bundle;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.github.TKnudsen.infoVis.view.visualChannels.ShapeAttributes;
-import com.github.TKnudsen.infoVisTime.view.painters.multivariate.TimeSeriesMultivariatePainter;
+import com.github.TKnudsen.infoVisTime.view.painters.bundle.TimeSeriesBundlePainter;
 import com.github.TKnudsen.infoVisTime.view.panels.TimeSeriesChart;
 import com.github.TKnudsen.infoVisTime.view.tools.FillAttributes;
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
@@ -16,12 +16,10 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
  * <p>
- * A {@link TimeSeriesChart} hosting a single {@link TimeSeriesMultivariatePainter}.
- * Named {@code ...PainterChart}, not the shorter {@code TimeSeriesMultivariateChart}
- * one might expect, because that name is already taken by an unrelated,
- * pre-existing panel that draws one independent, individually selectable line
- * per series in a bundle -- not a representant-plus-supporting-bundle
- * composition with fills.
+ * A {@link TimeSeriesChart} hosting a single {@link TimeSeriesBundlePainter}
+ * -- one representant series with a supporting bundle of secondary series
+ * drawn alongside it, composed as fills, not the sibling {@link
+ * TimeSeriesBundleChart}'s N independent, individually selectable lines.
  * </p>
  *
  * <p>
@@ -33,26 +31,26 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  *
  * @since 2026
  */
-public class TimeSeriesMultivariatePainterChart extends TimeSeriesChart {
+public class TimeSeriesBundleRepresentantChart extends TimeSeriesChart {
 
 	/**
 	 *
 	 */
 	private static final long serialVersionUID = 1L;
 
-	protected final TimeSeriesMultivariatePainter painter;
+	protected final TimeSeriesBundlePainter painter;
 
-	public TimeSeriesMultivariatePainterChart(ITimeSeriesUnivariate representant,
+	public TimeSeriesBundleRepresentantChart(ITimeSeriesUnivariate representant,
 			List<ITimeSeriesUnivariate> timeSeriesBundle) {
-		this(new TimeSeriesMultivariatePainter(representant, timeSeriesBundle), representant, timeSeriesBundle);
+		this(new TimeSeriesBundlePainter(representant, timeSeriesBundle), representant, timeSeriesBundle);
 	}
 
-	public TimeSeriesMultivariatePainterChart(ITimeSeriesUnivariate representant,
+	public TimeSeriesBundleRepresentantChart(ITimeSeriesUnivariate representant,
 			ITimeSeriesMultivariate timeSeriesMultivariate) {
 		this(representant, timeSeriesMultivariate.getTimeSeriesList());
 	}
 
-	protected TimeSeriesMultivariatePainterChart(TimeSeriesMultivariatePainter painter,
+	protected TimeSeriesBundleRepresentantChart(TimeSeriesBundlePainter painter,
 			ITimeSeriesUnivariate representant, List<ITimeSeriesUnivariate> timeSeriesBundle) {
 		super();
 
@@ -70,10 +68,10 @@ public class TimeSeriesMultivariatePainterChart extends TimeSeriesChart {
 			initializeXAxisPainter(representant.getFirstTimestamp(), representant.getLastTimestamp());
 			initializeYAxisPainter(TimeSeriesTools.getMinValue(representant), TimeSeriesTools.getMaxValue(representant));
 		} else {
-			initializeXAxisPainter(TimeSeriesMultivariatePainter.getFirstTimestampAcrossBundle(timeSeriesBundle),
-					TimeSeriesMultivariatePainter.getLastTimestampAcrossBundle(timeSeriesBundle));
-			initializeYAxisPainter(TimeSeriesMultivariatePainter.getMinValueAcrossBundle(timeSeriesBundle),
-					TimeSeriesMultivariatePainter.getMaxValueAcrossBundle(timeSeriesBundle));
+			initializeXAxisPainter(TimeSeriesBundlePainter.getFirstTimestampAcrossBundle(timeSeriesBundle),
+					TimeSeriesBundlePainter.getLastTimestampAcrossBundle(timeSeriesBundle));
+			initializeYAxisPainter(TimeSeriesBundlePainter.getMinValueAcrossBundle(timeSeriesBundle),
+					TimeSeriesBundlePainter.getMaxValueAcrossBundle(timeSeriesBundle));
 		}
 	}
 
@@ -85,6 +83,14 @@ public class TimeSeriesMultivariatePainterChart extends TimeSeriesChart {
 	@Override
 	public void setStroke(BasicStroke stroke) {
 		painter.setStroke(stroke);
+	}
+
+	public BasicStroke getStroke() {
+		return painter.getStroke();
+	}
+
+	public void setDrawNaN(boolean drawNaN) {
+		painter.setDrawNaN(drawNaN);
 	}
 
 	public void setFillTimeSeries(boolean fillTimeSeries) {

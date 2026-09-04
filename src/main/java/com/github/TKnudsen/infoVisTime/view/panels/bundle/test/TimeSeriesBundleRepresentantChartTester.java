@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.view.panels.multivariate.test;
+package com.github.TKnudsen.infoVisTime.view.panels.bundle.test;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,16 +7,16 @@ import com.github.TKnudsen.infoVis.view.frames.SVGFrameTools;
 import com.github.TKnudsen.infoVis.view.interaction.handlers.MouseButton;
 import com.github.TKnudsen.infoVis.view.interaction.handlers.PanningOneAxisHandler;
 import com.github.TKnudsen.infoVis.view.interaction.handlers.ZoomingHandler;
-import com.github.TKnudsen.infoVisTime.view.panels.multivariate.TimeSeriesMultivariatePainterChart;
+import com.github.TKnudsen.infoVisTime.view.panels.bundle.TimeSeriesBundleRepresentantChart;
 import com.github.TKnudsen.timeseries.data.dataGeneration.TimeSeriesGenerator;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * Manual demo for {@link TimeSeriesMultivariatePainterChart}.
+ * Manual demo for {@link TimeSeriesBundleRepresentantChart}.
  *
  * @since 2026
  */
-public class TimeSeriesMultivariatePainterChartTester {
+public class TimeSeriesBundleRepresentantChartTester {
 
 	public static void main(String[] args) {
 		List<ITimeSeriesUnivariate> bundle = new ArrayList<>();
@@ -24,9 +24,9 @@ public class TimeSeriesMultivariatePainterChartTester {
 			bundle.add(TimeSeriesGenerator.generateSyntheticTimeSeriesUnivariateRandomWalk(50.0, 300));
 
 		ITimeSeriesUnivariate representant = bundle.get(0);
-		TimeSeriesMultivariatePainterChart chart = new TimeSeriesMultivariatePainterChart(representant, bundle);
+		TimeSeriesBundleRepresentantChart chart = new TimeSeriesBundleRepresentantChart(representant, bundle);
 
-		SVGFrameTools.dropSVGFrame(chart, "TimeSeriesMultivariatePainterChart Tester", 1000, 400);
+		SVGFrameTools.dropSVGFrame(chart, "TimeSeriesBundleRepresentantChart Tester", 1000, 400);
 
 		// no mouse-driven pan/zoom built in -- attach it explicitly
 		long xMin = representant.getFirstTimestamp();

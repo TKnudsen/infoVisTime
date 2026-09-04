@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.view.panels.multivariate.test;
+package com.github.TKnudsen.infoVisTime.view.panels.bundle.test;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -9,7 +9,7 @@ import com.github.TKnudsen.infoVis.view.interaction.handlers.MouseButton;
 import com.github.TKnudsen.infoVis.view.interaction.handlers.PanningOneAxisHandler;
 import com.github.TKnudsen.infoVis.view.interaction.handlers.ZoomingHandler;
 import com.github.TKnudsen.infoVis.view.tools.ColorTools;
-import com.github.TKnudsen.infoVisTime.view.panels.multivariate.StackedAreaChart;
+import com.github.TKnudsen.infoVisTime.view.panels.bundle.StackedAreaChart;
 import com.github.TKnudsen.timeseries.data.dataGeneration.TimeSeriesGenerator;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;

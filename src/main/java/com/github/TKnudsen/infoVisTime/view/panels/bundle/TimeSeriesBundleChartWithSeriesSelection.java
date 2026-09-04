@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.view.panels.multivariate;
+package com.github.TKnudsen.infoVisTime.view.panels.bundle;
 
 import java.awt.Point;
 import java.awt.Shape;
@@ -21,25 +21,25 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * A {@link TimeSeriesMultivariateChart} with selection at the whole-series
+ * A {@link TimeSeriesBundleChart} with selection at the whole-series
  * granularity -- the selectable element is a series itself, not a timestamp
- * within one (see {@link TimeSeriesMultivariateChartWithPointSelection} for
+ * within one (see {@link TimeSeriesBundleChartWithPointSelection} for
  * that instead). Replaces the base class's per-series
  * {@code TimeSeriesPainterWithPointSelection} with
  * {@link TimeSeriesPainterWithSeriesSelection}.
  *
  * @since 2026
  */
-public class TimeSeriesMultivariateChartWithSeriesSelection extends TimeSeriesMultivariateChart
+public class TimeSeriesBundleChartWithSeriesSelection extends TimeSeriesBundleChart
 		implements IRectangleSelection<ITimeSeries<? extends Double>>, IShapeSelection<ITimeSeries<? extends Double>>,
 		IClickSelection<ITimeSeries<? extends Double>>, ISelectionVisualizer<ITimeSeries<? extends Double>> {
 
 	/**
 	 * 
 	 */
-	private static final long serialVersionUID = -7273395732755262504L;
+	private static final long serialVersionUID = 3958214087762390116L;
 
-	public TimeSeriesMultivariateChartWithSeriesSelection(List<ITimeSeriesUnivariate> timeSeriesBundle) {
+	public TimeSeriesBundleChartWithSeriesSelection(List<ITimeSeriesUnivariate> timeSeriesBundle) {
 		super(timeSeriesBundle);
 	}
 

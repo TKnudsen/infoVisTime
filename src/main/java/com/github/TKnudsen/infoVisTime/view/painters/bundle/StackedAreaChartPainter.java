@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.view.painters.multivariate;
+package com.github.TKnudsen.infoVisTime.view.painters.bundle;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -24,12 +24,11 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
  * <p>
- * A {@link TimeSeriesMultivariatePainter} that draws {@code timeSeriesBundle}
+ * A {@link TimeSeriesBundlePainter} that draws {@code timeSeriesBundle}
  * as a stacked area chart: every original series' own line is replaced by its
  * cumulative sum with every series before it, so the band between two
  * consecutive cumulative lines visually represents one original series' value,
- * stacked on top of the ones before it. 1:1 replacement for TimeSeriesLib's
- * {@code StackedAreaLineChartPainter}.
+ * stacked on top of the ones before it.
  * </p>
  *
  * <p>
@@ -42,14 +41,14 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * One difference from the original: {@code isFillAreas()}/{@code
  * setFillAreas(boolean)} are dropped. The original needed them because its base
  * class gated bundle-fill rendering behind a single {@code
- * fillTimeSeries} switch; {@link TimeSeriesMultivariatePainter} in this library
+ * fillTimeSeries} switch; {@link TimeSeriesBundlePainter} in this library
  * draws bundle fills unconditionally, so the switch has nothing left to gate.
  * </p>
  *
  * @version 1.1 revised in September 2026
  * @since 2016
  */
-public class StackedAreaChartPainter extends TimeSeriesMultivariatePainter {
+public class StackedAreaChartPainter extends TimeSeriesBundlePainter {
 
 	private final List<Color> colors;
 

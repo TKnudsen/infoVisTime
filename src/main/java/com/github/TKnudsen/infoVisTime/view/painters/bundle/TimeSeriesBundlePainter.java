@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.view.painters.multivariate;
+package com.github.TKnudsen.infoVisTime.view.painters.bundle;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -23,8 +23,7 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * <p>
  * A {@link TimeSeriesPainter} for a main (representative) series accompanied by
  * an arbitrary bundle of secondary series drawn alongside it -- e.g. a price
- * series with several moving averages. 1:1 replacement for TimeSeriesLib's
- * {@code TimeSeriesMultivariatePainter}, with the differences below.
+ * series with several moving averages. With the differences below.
  * </p>
  *
  * <p>
@@ -36,8 +35,8 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  *
  * <p>
  * <b>Real behavior differences from the original</b>, both consequences of
- * {@link TimeSeriesPainter} not owning an axis the way TimeSeriesLib's
- * axis-owning painters did:
+ * {@link TimeSeriesPainter} not owning an axis the way axis-owning painters
+ * used to:
  * <ul>
  * <li>Neither the representant nor the bundle auto-widens an axis this painter
  * doesn't own. Use {@link #getFirstTimestampAcrossBundle(List)} (and its
@@ -63,7 +62,7 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * @version 1.1 revised in September 2026
  * @since 2016
  */
-public class TimeSeriesMultivariatePainter extends TimeSeriesPainter {
+public class TimeSeriesBundlePainter extends TimeSeriesPainter {
 
 	protected List<ITimeSeriesUnivariate> timeSeriesBundle;
 	protected Map<ITimeSeriesUnivariate, List<Point2D>> timeSeriesBundlePoints;
@@ -72,7 +71,7 @@ public class TimeSeriesMultivariatePainter extends TimeSeriesPainter {
 
 	private final boolean drawRepresentant;
 
-	public TimeSeriesMultivariatePainter(ITimeSeriesUnivariate representant,
+	public TimeSeriesBundlePainter(ITimeSeriesUnivariate representant,
 			List<ITimeSeriesUnivariate> timeSeriesBundle) {
 		super(representant != null ? representant : TimeSeriesTools.getMeanTimeSeries(timeSeriesBundle));
 
@@ -82,7 +81,7 @@ public class TimeSeriesMultivariatePainter extends TimeSeriesPainter {
 		initializeBundleShapeAndFillAttributes();
 	}
 
-	public TimeSeriesMultivariatePainter(ITimeSeriesUnivariate representant,
+	public TimeSeriesBundlePainter(ITimeSeriesUnivariate representant,
 			ITimeSeriesMultivariate timeSeriesMultivariate) {
 		this(representant, timeSeriesMultivariate.getTimeSeriesList());
 	}

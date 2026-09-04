@@ -1,4 +1,4 @@
-package com.github.TKnudsen.infoVisTime.view.panels.multivariate.test;
+package com.github.TKnudsen.infoVisTime.view.panels.bundle.test;
 
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
@@ -9,7 +9,7 @@ import java.util.stream.LongStream;
 
 import javax.swing.JPanel;
 
-import com.github.TKnudsen.infoVisTime.view.panels.multivariate.TimeSeriesMultivariateChartWithPointSelection;
+import com.github.TKnudsen.infoVisTime.view.panels.bundle.TimeSeriesBundleChartWithPointSelection;
 import com.github.TKnudsen.infoVis.view.frames.SVGFrameTools;
 import com.github.TKnudsen.infoVis.view.interaction.handlers.MouseButton;
 import com.github.TKnudsen.infoVis.view.interaction.handlers.PanningOneAxisHandler;
@@ -23,11 +23,11 @@ import de.javagl.selection.SelectionModel;
 import de.javagl.selection.SelectionModels;
 
 /**
- * Manual demo for {@link TimeSeriesMultivariateChartWithPointSelection}.
+ * Manual demo for {@link TimeSeriesBundleChartWithPointSelection}.
  *
  * @since 2026
  */
-public class TimeSeriesMultivariateChartWithPointSelectionTester {
+public class TimeSeriesBundleChartWithPointSelectionTester {
 
 	public static void main(String[] args) {
 
@@ -35,12 +35,12 @@ public class TimeSeriesMultivariateChartWithPointSelectionTester {
 		ITimeSeriesMultivariate timeSeries = TimeSeriesGenerator.generateSyntheticTimeSeriesMultivariate(10, 1500);
 
 		// TIME SERIES PAINTER PANEL
-		TimeSeriesMultivariateChartWithPointSelection panel1 = new TimeSeriesMultivariateChartWithPointSelection(timeSeries);
-		TimeSeriesMultivariateChartWithPointSelection panel2 = new TimeSeriesMultivariateChartWithPointSelection(timeSeries);
+		TimeSeriesBundleChartWithPointSelection panel1 = new TimeSeriesBundleChartWithPointSelection(timeSeries);
+		TimeSeriesBundleChartWithPointSelection panel2 = new TimeSeriesBundleChartWithPointSelection(timeSeries);
 		JPanel panel = new JPanel(new GridLayout(2, 1));
 		panel.add(panel1);
 		panel.add(panel2);
-		SVGFrameTools.dropSVGFrame(panel, "InfoVis TimeSeriesMultivariateChartWithPointSelection", 1200, 600);
+		SVGFrameTools.dropSVGFrame(panel, "InfoVis TimeSeriesBundleChartWithPointSelection", 1200, 600);
 
 		// SELECTION MODEL
 		SelectionModel<Long> timeStampSelectionModel = SelectionModels.create();
