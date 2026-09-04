@@ -278,10 +278,10 @@ public abstract class AbstractTimeIntervalsPainter extends XAxisNumericalChartPa
 			int[] pixelRange = computePixelRange(intervals[i]);
 
 			for (int j = pixelRange[0]; j < pixelRange[1]; j++) {
-				if (j < 0 || j > pixelColorArray.length - 1) {
-					System.out.print("Warning: one of the patients has inappropriate timing definitions!");
+				// intervals that extend past the chart's visible edge (e.g. while panning
+				// or zoomed in) are expected, not an error -- clamp by skipping silently
+				if (j < 0 || j > pixelColorArray.length - 1)
 					continue;
-				}
 				pixelColorArray[j]++;
 			}
 		}
