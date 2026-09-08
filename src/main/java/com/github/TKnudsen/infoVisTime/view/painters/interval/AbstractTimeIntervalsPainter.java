@@ -309,7 +309,13 @@ public abstract class AbstractTimeIntervalsPainter extends XAxisNumericalChartPa
 		int xEnd = (int) (innerRectangle.getMinX()
 				+ ((interval.getEndTime() - startTime) / (double) (endTime - startTime)) * innerRectangle.getWidth());
 
-		return new int[] { Math.max(0, xStart), Math.min(pixelColorArray.length - 1, xEnd) };
+		// Upper bound clamps to length (not length - 1): the returned range is
+		// half-open per this method's own contract above, so every consumer's
+		// loop is "j < pixelRange[1]" -- clamping to length - 1 made the
+		// rightmost pixel column (index length - 1) unreachable for any
+		// interval extending to or past the visible window's right edge,
+		// silently undercounting that column's overlap/selection state.
+		return new int[] { Math.max(0, xStart), Math.min(pixelColorArray.length, xEnd) };
 	}
 
 	/**
