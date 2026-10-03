@@ -63,7 +63,7 @@ public class TimeAxisPainterDiagonal extends AbstractTimeAxisPainter implements 
 		int spaceHightBetweenAxisAndLegend = 5;
 
 		if (markerPositionsWithLabels == null)
-			setAxisWorldCoordinates(rectangle.getMinX(), rectangle.getMaxX());
+			setAxisWorldCoordinates(getRectangle().getMinX(), getRectangle().getMaxX());
 
 		double distBetweenTwoLegendStrings = 0;
 		if (markerPositionsWithLabels.size() > 1)
@@ -75,13 +75,13 @@ public class TimeAxisPainterDiagonal extends AbstractTimeAxisPainter implements 
 			x = entry.getKey();
 
 			// draw marker
-			g2.setColor(color);
+			g2.setPaint(getPaint());
 			if (axisLineAlignment.equals(AxisLineAlignment.TOP))
-				DisplayTools.drawLine(g2, (float) x, (float) (rectangle.getMinY() + markerLineWidth), (float) x,
-						(float) rectangle.getMinY());
+				DisplayTools.drawLine(g2, (float) x, (float) (getRectangle().getMinY() + markerLineWidth), (float) x,
+						(float) getRectangle().getMinY());
 			else
-				DisplayTools.drawLine(g2, (float) x, (float) (rectangle.getMaxY() - markerLineWidth), (float) x,
-						(float) rectangle.getMaxY());
+				DisplayTools.drawLine(g2, (float) x, (float) (getRectangle().getMaxY() - markerLineWidth), (float) x,
+						(float) getRectangle().getMaxY());
 
 			String string = entry.getValue();
 
@@ -91,12 +91,12 @@ public class TimeAxisPainterDiagonal extends AbstractTimeAxisPainter implements 
 				if (fontAngle < Math.abs(10))
 					while ((fm.stringWidth(string) > distBetweenTwoLegendStrings
 							|| fm.stringWidth(string) > (1 / Math.abs(Math.sin(angle)))
-									* (rectangle.getHeight() - spaceHightBetweenAxisAndLegend))
+									* (getRectangle().getHeight() - spaceHightBetweenAxisAndLegend))
 							&& string.length() > 0)
 						string = string.substring(0, string.length() - 1);
 				else
 					while (fm.stringWidth(string) > (1 / Math.abs(Math.sin(angle))
-							* (rectangle.getHeight() - spaceHightBetweenAxisAndLegend)) && string.length() > 0)
+							* (getRectangle().getHeight() - spaceHightBetweenAxisAndLegend)) && string.length() > 0)
 						string = string.substring(0, string.length() - 1);
 
 				// what a hack...
@@ -116,10 +116,10 @@ public class TimeAxisPainterDiagonal extends AbstractTimeAxisPainter implements 
 
 				if (angle == 0)
 					DisplayTools.drawRotatedString(g2, string, (float) (x + xOffset),
-							(float) (rectangle.getY() + getFontSize() + yOffset), angle);
+							(float) (getRectangle().getY() + getFontSize() + yOffset), angle);
 				else {
 					DisplayTools.drawRotatedString(g2, string, (float) (x + xOffset),
-							(float) (rectangle.getY() + getFontSize() + yOffset), angle);
+							(float) (getRectangle().getY() + getFontSize() + yOffset), angle);
 				}
 			}
 		}
@@ -192,9 +192,9 @@ public class TimeAxisPainterDiagonal extends AbstractTimeAxisPainter implements 
 
 	public long getLongDateAt(Point p) {
 		try {
-			double x1 = p.x - this.rectangle.getX();
+			double x1 = p.x - getRectangle().getX();
 			long x2 = this.getEndTime() - getStartTime();
-			double x3 = rectangle.getWidth();
+			double x3 = getRectangle().getWidth();
 			long r = (long) (x1 * x2 / x3) + getStartTime();
 			return r;
 		} catch (Exception e) {
@@ -205,9 +205,9 @@ public class TimeAxisPainterDiagonal extends AbstractTimeAxisPainter implements 
 
 	public double getPointAt(long val) {
 		long x1 = val - getStartTime();
-		double x2 = rectangle.getWidth();
+		double x2 = getRectangle().getWidth();
 		long x3 = this.getEndTime() - getStartTime();
-		double r = (x1 * x2 / x3) + rectangle.getX();
+		double r = (x1 * x2 / x3) + getRectangle().getX();
 		return r;
 	}
 

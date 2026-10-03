@@ -65,7 +65,7 @@ public class TimeSeriesPainterWithSeriesSelection extends TimeSeriesPainter
 		if (p == null)
 			return elements;
 
-		double radius = TimeSeriesPainter.calculatePointSize(chartRectangle.getWidth(), chartRectangle.getHeight());
+		double radius = TimeSeriesPainter.calculatePointSize(getChartRectangle().getWidth(), getChartRectangle().getHeight());
 		Ellipse2D circle = new Ellipse2D.Double();
 		circle.setFrameFromCenter(p.getX(), p.getY(), p.getX() + radius, p.getY() + radius);
 

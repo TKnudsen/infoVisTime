@@ -138,15 +138,6 @@ public class TimeSeriesBundlePainter extends TimeSeriesPainter {
 	}
 
 	@Override
-	public void setColor(Color color) {
-		super.setColor(color);
-
-		if (timeSeriesBundleShapeAttributes != null)
-			for (ShapeAttributes shapeAttributes : timeSeriesBundleShapeAttributes.values())
-				shapeAttributes.setColor(color);
-	}
-
-	@Override
 	public void setPaint(Paint paint) {
 		super.setPaint(paint);
 

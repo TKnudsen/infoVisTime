@@ -1,6 +1,5 @@
 package com.github.TKnudsen.infoVisTime.view.painters.bundle;
 
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Paint;
 import java.awt.geom.Rectangle2D;
@@ -136,15 +135,6 @@ public class TimeSeriesBoxPlotPainter extends TimeSeriesPainter {
 
 		for (BoxPlotVerticalPainter painter : boxPlotGrid)
 			painter.draw(g);
-	}
-
-	@Override
-	public void setColor(Color color) {
-		super.setColor(color);
-
-		if (boxPlotGrid != null)
-			for (BoxPlotVerticalPainter painter : boxPlotGrid)
-				painter.setColor(color);
 	}
 
 	@Override

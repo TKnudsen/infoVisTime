@@ -39,8 +39,7 @@ public class TimeSeriesSmoothingChart extends TimeSeriesChart {
 
 	@Override
 	public void setPaint(Paint paint) {
-		if (paint instanceof Color)
-			painter.getSmoothedPainter().setColor((Color) paint);
+		painter.getSmoothedPainter().setPaint(paint);
 	}
 
 	@Override

@@ -184,7 +184,7 @@ public abstract class AbstractTimeIntervalsPainter extends XAxisNumericalChartPa
 	 */
 	public void setXAxisPainter(XAxisNumericalPainter<Long> xAxisPainter) {
 		this.xAxisPainter = xAxisPainter;
-		setRectangle(rectangle);
+		setRectangle(getRectangle());
 	}
 
 	/**
@@ -253,16 +253,16 @@ public abstract class AbstractTimeIntervalsPainter extends XAxisNumericalChartPa
 	public final void setRectangle(Rectangle2D rectangle) {
 		super.setRectangle(rectangle);
 
-		if (chartRectangle == null || Double.isNaN(chartRectangle.getX()) || Double.isNaN(chartRectangle.getY())
-				|| Double.isNaN(chartRectangle.getWidth()) || Double.isNaN(chartRectangle.getHeight())
-				|| chartRectangle.getWidth() <= 0 || chartRectangle.getHeight() <= 0) {
+		if (getChartRectangle() == null || Double.isNaN(getChartRectangle().getX()) || Double.isNaN(getChartRectangle().getY())
+				|| Double.isNaN(getChartRectangle().getWidth()) || Double.isNaN(getChartRectangle().getHeight())
+				|| getChartRectangle().getWidth() <= 0 || getChartRectangle().getHeight() <= 0) {
 			pixelColorArray = null;
 			return;
 		}
 
-		innerRectangle = new Rectangle2D.Double(chartRectangle.getX() + boundaryOffset,
-				chartRectangle.getY() + boundaryOffset, chartRectangle.getWidth() - 2 * boundaryOffset,
-				chartRectangle.getHeight() - 2 * boundaryOffset);
+		innerRectangle = new Rectangle2D.Double(getChartRectangle().getX() + boundaryOffset,
+				getChartRectangle().getY() + boundaryOffset, getChartRectangle().getWidth() - 2 * boundaryOffset,
+				getChartRectangle().getHeight() - 2 * boundaryOffset);
 
 		if (medianStart == -1)
 			relativeMedianStart = Double.NaN;
@@ -273,7 +273,7 @@ public abstract class AbstractTimeIntervalsPainter extends XAxisNumericalChartPa
 		else
 			relativeMedianEnd = (medianEnd - startTime) / (double) (endTime - startTime);
 
-		pixelColorArray = new int[(int) Math.abs(chartRectangle.getMaxX())];
+		pixelColorArray = new int[(int) Math.abs(getChartRectangle().getMaxX())];
 		for (int i = 0; i < intervals.length; i++) {
 			int[] pixelRange = computePixelRange(intervals[i]);
 

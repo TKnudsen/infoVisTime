@@ -48,6 +48,14 @@ public class TimeSeriesBundleQuantilesMeanChart extends TimeSeriesBundleRepresen
 		quantilesMeanPainter.setShowQuartiles(showQuartiles);
 	}
 
+	public boolean isShowBorderLines() {
+		return quantilesMeanPainter.isShowBorderLines();
+	}
+
+	public void setShowBorderLines(boolean showBorderLines) {
+		quantilesMeanPainter.setShowBorderLines(showBorderLines);
+	}
+
 	public Stroke getMeanPaintStroke() {
 		return quantilesMeanPainter.getMeanPaintStroke();
 	}

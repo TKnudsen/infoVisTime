@@ -25,13 +25,6 @@ public class AreaChartPainter extends TimeSeriesPainter {
 	}
 
 	@Override
-	public void setColor(Color color) {
-		super.setColor(color);
-
-		setFillPathColor(color);
-	}
-
-	@Override
 	public void setPaint(Paint colorPaint) {
 		super.setPaint(colorPaint);
 

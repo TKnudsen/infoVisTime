@@ -254,7 +254,7 @@ public class ImportantTimeStampsPainter extends AbstractTimeAxisPainter {
 		g2.setFont(font);
 
 		if (markerPositionsWithLabels == null)
-			setAxisWorldCoordinates(rectangle.getMinX(), rectangle.getMaxX());
+			setAxisWorldCoordinates(getRectangle().getMinX(), getRectangle().getMaxX());
 
 		// Tracks the rightmost occupied pixel on each row independently. A label is
 		// placed on the top row if it doesn't collide with the last label placed on
@@ -272,11 +272,11 @@ public class ImportantTimeStampsPainter extends AbstractTimeAxisPainter {
 			g2.setPaint(getPaint());
 			float markerX = pair.getKey().floatValue();
 			if (axisLineAlignment.equals(AxisLineAlignment.TOP))
-				DisplayTools.drawLine(g2, markerX, (float) (rectangle.getMinY() + markerLineWidth), markerX,
-						(float) rectangle.getMinY());
+				DisplayTools.drawLine(g2, markerX, (float) (getRectangle().getMinY() + markerLineWidth), markerX,
+						(float) getRectangle().getMinY());
 			else
-				DisplayTools.drawLine(g2, markerX, (float) (rectangle.getMaxY() - markerLineWidth), markerX,
-						(float) rectangle.getMaxY());
+				DisplayTools.drawLine(g2, markerX, (float) (getRectangle().getMaxY() - markerLineWidth), markerX,
+						(float) getRectangle().getMaxY());
 			g2.setColor(fontColor);
 
 			if (drawLabels) {
@@ -285,10 +285,10 @@ public class ImportantTimeStampsPainter extends AbstractTimeAxisPainter {
 				double right = left + labelWidth;
 
 				if (left >= topRowRight) {
-					g2.drawString(pair.getValue(), (int) left, (int) ((rectangle.getY()) + fm.getHeight() * 1.0) + 4);
+					g2.drawString(pair.getValue(), (int) left, (int) ((getRectangle().getY()) + fm.getHeight() * 1.0) + 4);
 					topRowRight = right + gap;
 				} else if (left >= bottomRowRight) {
-					g2.drawString(pair.getValue(), (int) left, (int) ((rectangle.getY()) + fm.getHeight() * 2.0) + 4);
+					g2.drawString(pair.getValue(), (int) left, (int) ((getRectangle().getY()) + fm.getHeight() * 2.0) + 4);
 					bottomRowRight = right + gap;
 				}
 				// else: no room on either row -- skip rather than overplot

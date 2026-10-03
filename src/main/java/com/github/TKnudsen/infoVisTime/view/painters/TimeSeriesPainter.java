@@ -90,7 +90,7 @@ public class TimeSeriesPainter extends ChartPainter
 	protected boolean externalYPositionEncodingFunction = false;
 
 	// listening to yPositionEncodingFunctions
-	private final PositionEncodingFunctionListener myPositionEncodingFunctionListener = () -> setRectangle(rectangle);
+	private final PositionEncodingFunctionListener myPositionEncodingFunctionListener = () -> setRectangle(getRectangle());
 
 	private Function<? super Point2D, Double> sizeEncodingFunction = new ConstantSizeEncodingFunction<>(3);
 
@@ -153,7 +153,7 @@ public class TimeSeriesPainter extends ChartPainter
 
 		// stroke width...
 		if (allowStrokeLOD) {
-			float size_ = (float) (Math.max(1, Math.min(this.rectangle.getWidth(), this.rectangle.getHeight()) / 150));
+			float size_ = (float) (Math.max(1, Math.min(getRectangle().getWidth(), getRectangle().getHeight()) / 150));
 			this.stroke = new BasicStroke(size_, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
 		}
 	}
@@ -261,7 +261,7 @@ public class TimeSeriesPainter extends ChartPainter
 	 * @param drawDots
 	 */
 	public void drawChart(Graphics2D g2, boolean drawPath, boolean drawDots) {
-		if (chartRectangle == null)
+		if (getChartRectangle() == null)
 			return;
 
 		Color c = g2.getColor();
@@ -274,7 +274,7 @@ public class TimeSeriesPainter extends ChartPainter
 
 			if (fillTimeSeries)
 				for (FillAttributes fillAttributes : fillAttributesList)
-					FillAreaTools.updatePaths(fillAttributes, timeSeriesScreenData, chartRectangle,
+					FillAreaTools.updatePaths(fillAttributes, timeSeriesScreenData, getChartRectangle(),
 							yPositionEncodingFunction.getMinWorldValue().doubleValue(),
 							yPositionEncodingFunction.getMaxWorldValue().doubleValue(), yPositionEncodingFunction,
 							false);
@@ -329,13 +329,13 @@ public class TimeSeriesPainter extends ChartPainter
 	 */
 	protected void drawScreenPoints(Graphics2D g2, List<Point2D> points, Paint paint, Stroke lineStroke,
 			boolean drawPath) {
-		if (points == null || points.size() < 2 || chartRectangle == null)
+		if (points == null || points.size() < 2 || getChartRectangle() == null)
 			return;
 
-		double xMin = chartRectangle.getX();
-		double xMax = chartRectangle.getMaxX();
-		double yMin = chartRectangle.getY();
-		double yMax = chartRectangle.getMaxY();
+		double xMin = getChartRectangle().getX();
+		double xMax = getChartRectangle().getMaxX();
+		double yMin = getChartRectangle().getY();
+		double yMax = getChartRectangle().getMaxY();
 
 		Paint savedPaint = g2.getPaint();
 		Stroke savedStroke = g2.getStroke();
@@ -387,9 +387,9 @@ public class TimeSeriesPainter extends ChartPainter
 		for (int i = 0; i < timeSeriesNaNScreenData.size(); i++) {
 			Point2D point = timeSeriesNaNScreenData.get(i);
 
-			if (this.chartRectangle.getMinX() > point.getX())
+			if (getChartRectangle().getMinX() > point.getX())
 				continue;
-			if (this.chartRectangle.getMaxX() < point.getX())
+			if (getChartRectangle().getMaxX() < point.getX())
 				continue;
 
 			g2.setPaint(getNaNPaint());
@@ -407,11 +407,11 @@ public class TimeSeriesPainter extends ChartPainter
 		if (point == null)
 			return false;
 
-		if (this.chartRectangle == null)
+		if (getChartRectangle() == null)
 			return false;
 
-		if (point.getX() >= chartRectangle.getMinX() && point.getX() <= chartRectangle.getMaxX())
-			if (point.getY() >= chartRectangle.getMinY() && point.getY() <= chartRectangle.getMaxY())
+		if (point.getX() >= getChartRectangle().getMinX() && point.getX() <= getChartRectangle().getMaxX())
+			if (point.getY() >= getChartRectangle().getMinY() && point.getY() <= getChartRectangle().getMaxY())
 				return true;
 
 		return false;
@@ -570,7 +570,7 @@ public class TimeSeriesPainter extends ChartPainter
 			return null;
 
 		Double value = timeSeries.getValue(timeStamp.longValue(), true);
-		return ToolTipTools.getTooltipForPositionMapping1D(p, p.getY(), value, chartRectangle);
+		return ToolTipTools.getTooltipForPositionMapping1D(p, p.getY(), value, getChartRectangle());
 	}
 
 	@Override

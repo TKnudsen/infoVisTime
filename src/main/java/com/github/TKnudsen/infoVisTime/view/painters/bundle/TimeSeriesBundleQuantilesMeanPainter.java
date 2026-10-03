@@ -38,6 +38,15 @@ public class TimeSeriesBundleQuantilesMeanPainter extends TimeSeriesBundlePainte
 	private final double borderQuantiles;
 
 	private boolean showQuartiles = true;
+	/**
+	 * Whether the dashed lower/upper border lines (index 0/2 of the 3-series
+	 * min/mean/max-style bundle -- see {@link #createQuantilesMeanTimeSeriesBundle})
+	 * are drawn. Default {@code true}; turn off to show only the mean line plus,
+	 * if {@link #isShowQuartiles()}, the quartile band -- e.g. for a short
+	 * series where the dashed border segments read as disconnected diagonal
+	 * marks rather than a helpful envelope.
+	 */
+	private boolean showBorderLines = true;
 	protected List<ITimeSeriesUnivariate> timeSeriesQuartileBundle;
 
 	private Path2D quantilesFillPath;
@@ -97,7 +106,14 @@ public class TimeSeriesBundleQuantilesMeanPainter extends TimeSeriesBundlePainte
 			g2.setPaint(savedPaint);
 		}
 
-		super.drawChart(g2, drawPath, drawDots);
+		if (showBorderLines)
+			super.drawChart(g2, drawPath, drawDots);
+		else {
+			ITimeSeriesUnivariate meanSeries = timeSeriesBundle.get(1);
+			ShapeAttributes meanAttributes = timeSeriesBundleShapeAttributes.get(meanSeries);
+			drawScreenPoints(g2, timeSeriesBundlePoints.get(meanSeries), meanAttributes.getColor(),
+					meanAttributes.getStroke(), drawPath);
+		}
 
 		if (showQuartiles && timeSeriesQuartileBundle != null)
 			for (ITimeSeriesUnivariate ts : timeSeriesQuartileBundle) {
@@ -177,6 +193,14 @@ public class TimeSeriesBundleQuantilesMeanPainter extends TimeSeriesBundlePainte
 		return showQuartiles;
 	}
 
+	public boolean isShowBorderLines() {
+		return showBorderLines;
+	}
+
+	public void setShowBorderLines(boolean showBorderLines) {
+		this.showBorderLines = showBorderLines;
+	}
+
 	public void setShowQuartiles(boolean showQuartiles) {
 		this.showQuartiles = showQuartiles;
 
@@ -189,14 +213,6 @@ public class TimeSeriesBundleQuantilesMeanPainter extends TimeSeriesBundlePainte
 	@Override
 	public void setPaint(Paint paint) {
 		super.setPaint(paint);
-
-		if (showQuartiles && originalTimeSeriesBundle != null)
-			refreshQuartileBundleVisualization();
-	}
-
-	@Override
-	public void setColor(Color color) {
-		super.setColor(color);
 
 		if (showQuartiles && originalTimeSeriesBundle != null)
 			refreshQuartileBundleVisualization();

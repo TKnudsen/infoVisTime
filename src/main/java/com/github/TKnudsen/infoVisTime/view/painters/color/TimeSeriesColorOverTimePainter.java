@@ -99,13 +99,13 @@ public class TimeSeriesColorOverTimePainter extends ChartPainter {
 
 	@Override
 	public void draw(Graphics2D g2) {
-		if (rectangle == null)
+		if (getRectangle() == null)
 			return;
 
 		Color originalColor = g2.getColor();
 
-		double minY = rectangle.getMinY();
-		double maxY = rectangle.getMaxY();
+		double minY = getRectangle().getMinY();
+		double maxY = getRectangle().getMaxY();
 
 		for (Long timeStamp : timeStamps) {
 			double xPos = xPositionEncodingFunction.apply(timeStamp);
