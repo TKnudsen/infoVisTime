@@ -131,6 +131,8 @@ public class TimeSeriesBundlePainter extends TimeSeriesPainter {
 				ShapeAttributes shapeAttributes = timeSeriesBundleShapeAttributes.get(ts);
 				drawScreenPoints(g2, timeSeriesBundlePoints.get(ts), shapeAttributes.getColor(),
 						shapeAttributes.getStroke(), drawPath);
+				if (drawDots)
+					drawScreenDots(g2, timeSeriesBundlePoints.get(ts), shapeAttributes.getColor());
 			}
 
 		if (drawRepresentant)

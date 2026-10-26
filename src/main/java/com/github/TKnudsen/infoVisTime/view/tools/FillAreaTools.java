@@ -180,7 +180,12 @@ public final class FillAreaTools {
 			
 			if (inBand && !beyondRightEdge) {
 				if (currentPath == null) {
-					double startX = (lastPoint == null) ? xs : Math.max(chartRect.getMinX(), xs);
+					double startX = xs;
+					if (lastPoint != null && (floorPx > ceilPx ? lastPoint.getY() > floorPx
+							: lastPoint.getY() < floorPx)) {
+						startX = interpolateCrossingX(xs, ys, lastPoint, floorPx);
+					}
+					startX = Math.max(chartRect.getMinX(), startX);
 				    currentPath = new Path2D.Double();
 				    currentPath.moveTo(startX, floorPx);
 				    pathStartPoint = new Point2D.Double(startX, floorPx);

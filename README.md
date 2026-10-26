@@ -96,3 +96,12 @@ pixel column represents the same point in time in every row.
 `setFillTimeSeries`) and `AreaFillPathTools` (fills the area between two series, or between
 one series and the chart floor). `view.viewTransformation.ViewTransformationTools` maps
 world-space series data to screen points.
+
+### Categorical frame timelines
+
+`CategoricalTimelinePainter` draws contiguous categorical frame cells from category
+and color providers, with null colors leaving the background visible. It supports
+empty and single-frame inputs and includes the final frame cell. Use
+`FrameTimelineGeometry` for the same boundaries, pointer hit testing and cursor
+centers in coordinated views. Rendering remains independent of motion-capturing,
+classification and clustering model implementations.

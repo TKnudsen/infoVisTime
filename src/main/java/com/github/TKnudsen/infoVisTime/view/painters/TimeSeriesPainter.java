@@ -288,12 +288,21 @@ public class TimeSeriesPainter extends ChartPainter
 		drawScreenPoints(g2, timeSeriesScreenData, getPaint(), stroke, drawPath);
 
 		if (drawDots)
-			for (Point2D point : timeSeriesScreenData)
-				if (point2DInChartRectangle(point))
-					DisplayTools.drawPoint(g2, point.getX(), point.getY(), sizeEncodingFunction.apply(point), true);
+			drawScreenDots(g2, timeSeriesScreenData, getPaint());
 
 		g2.setStroke(s);
 		g2.setColor(c);
+	}
+
+
+	/** Draws series dots using the same sizing and bounds policy for all bundles. */
+	protected void drawScreenDots(Graphics2D g2, List<Point2D> points, Paint paint) {
+		Paint savedPaint = g2.getPaint();
+		g2.setPaint(paint);
+		for (Point2D point : points)
+			if (point2DInChartRectangle(point))
+				DisplayTools.drawPoint(g2, point.getX(), point.getY(), sizeEncodingFunction.apply(point), true);
+		g2.setPaint(savedPaint);
 	}
 
 	/**
