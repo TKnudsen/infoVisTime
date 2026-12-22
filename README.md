@@ -1,8 +1,71 @@
-#infoVisTime
+# infoVisTime
 
 A library for time-oriented information visualization -- axis painters, duration/interval
 painters, and time-series chart painters -- built on top of infoVis and consuming timeSeries
 data.
+
+## Installation
+
+Requires Java 21 or newer. Add the following dependency to your Maven project's
+`pom.xml`:
+
+```xml
+<dependency>
+    <groupId>com.github.tknudsen</groupId>
+    <artifactId>info-vis-time</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+Maven resolves the framework dependencies automatically, including
+`complex-data-object:0.3.2`, `time-series:0.1.0`, and `info-vis:0.1.1`.
+For a version not yet published to Maven Central, install the corresponding
+checkout locally using the build instructions below.
+
+## Usage
+
+The following example opens a time-series chart in an infoVis `SVGFrame`.
+Run it on a desktop with a graphical display; Swing components are created on
+the event dispatch thread.
+
+```java
+import java.util.List;
+import javax.swing.SwingUtilities;
+
+import com.github.TKnudsen.infoVis.view.frames.SVGFrameTools;
+import com.github.TKnudsen.infoVisTime.view.panels.univariate.TimeSeriesUnivariateChart;
+import com.github.TKnudsen.timeseries.data.univariate.TimeSeriesUnivariate;
+
+public class TimeSeriesExample {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            var series = new TimeSeriesUnivariate(
+                List.of(0L, 1000L, 2000L, 3000L),
+                List.of(1.0, 3.0, 2.0, 4.0));
+            var chart = new TimeSeriesUnivariateChart(series);
+            SVGFrameTools.dropSVGFrame(chart, "Time series", 900, 450);
+        });
+    }
+}
+```
+
+For an existing Swing application, add the chart to your own layout instead of
+opening a separate frame. Additional manual examples are listed below.
+
+## Build
+
+```bash
+git clone https://github.com/TKnudsen/infoVisTime.git
+cd infoVisTime
+mvn clean verify
+```
+
+Use `mvn clean install` to install the library in your local Maven repository.
+The `release` profile adds GPG signing; it requires your signing key to be
+available locally. Central Portal credentials belong in Maven `settings.xml`
+under server ID `central`, never in this repository. Uploading a release uses
+the Central publishing plugin; automatic publication is disabled so publication
+remains a separate maintainer action.
 
 ## Architecture
 
@@ -105,3 +168,15 @@ empty and single-frame inputs and includes the final frame cell. Use
 `FrameTimelineGeometry` for the same boundaries, pointer hit testing and cursor
 centers in coordinated views. Rendering remains independent of motion-capturing,
 classification and clustering model implementations.
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+## Citation
+
+If you use infoVisTime in research, cite the software version you used and link
+to its corresponding release in the
+[infoVisTime repository](https://github.com/TKnudsen/infoVisTime).
+Use version-specific citation metadata and a DOI when these are provided with
+the release.
