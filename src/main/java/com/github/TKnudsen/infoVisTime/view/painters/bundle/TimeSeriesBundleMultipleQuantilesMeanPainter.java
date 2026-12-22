@@ -3,7 +3,7 @@ package com.github.TKnudsen.infoVisTime.view.painters.bundle;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -59,8 +59,8 @@ public class TimeSeriesBundleMultipleQuantilesMeanPainter extends TimeSeriesBund
 	}
 
 	private void initializeMultipleBundleShapeAndFillAttributes(double quantile) {
-		Map<ITimeSeriesUnivariate, ShapeAttributes> shapeAttributes = new HashMap<>();
-		Map<ITimeSeriesUnivariate, List<FillAttributes>> fillAttributes = new HashMap<>();
+		Map<ITimeSeriesUnivariate, ShapeAttributes> shapeAttributes = new IdentityHashMap<>();
+		Map<ITimeSeriesUnivariate, List<FillAttributes>> fillAttributes = new IdentityHashMap<>();
 
 		List<ITimeSeriesUnivariate> bundles = new ArrayList<>();
 		int index = 0;

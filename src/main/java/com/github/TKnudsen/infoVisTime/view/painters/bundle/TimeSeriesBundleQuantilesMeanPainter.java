@@ -9,7 +9,7 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 
 import com.github.TKnudsen.infoVis.view.tools.ColorTools;
@@ -79,7 +79,7 @@ public class TimeSeriesBundleQuantilesMeanPainter extends TimeSeriesBundlePainte
 	}
 
 	private void initializeQuantilesMeanPainter() {
-		timeSeriesBundleShapeAttributes = new HashMap<>();
+		timeSeriesBundleShapeAttributes = new IdentityHashMap<>();
 
 		timeSeriesBundle = createQuantilesMeanTimeSeriesBundle(originalTimeSeriesBundle, borderQuantiles);
 		timeSeriesBundleShapeAttributes.put(timeSeriesBundle.get(0),
@@ -89,7 +89,7 @@ public class TimeSeriesBundleQuantilesMeanPainter extends TimeSeriesBundlePainte
 		timeSeriesBundleShapeAttributes.put(timeSeriesBundle.get(2),
 				new ShapeAttributes(getPaint(), DisplayTools.standardDashedStroke));
 
-		timeSeriesBundleFillAttributes = new HashMap<>();
+		timeSeriesBundleFillAttributes = new IdentityHashMap<>();
 		for (ITimeSeriesUnivariate ts : timeSeriesBundle)
 			timeSeriesBundleFillAttributes.put(ts, new ArrayList<>(Arrays.asList(new FillAttributes())));
 	}
@@ -108,12 +108,13 @@ public class TimeSeriesBundleQuantilesMeanPainter extends TimeSeriesBundlePainte
 
 		if (showBorderLines)
 			super.drawChart(g2, drawPath, drawDots);
-		else {
-			ITimeSeriesUnivariate meanSeries = timeSeriesBundle.get(1);
-			ShapeAttributes meanAttributes = timeSeriesBundleShapeAttributes.get(meanSeries);
-			drawScreenPoints(g2, timeSeriesBundlePoints.get(meanSeries), meanAttributes.getColor(),
-					meanAttributes.getStroke(), drawPath);
-		}
+		else
+			for (int i = 1; i < timeSeriesBundle.size(); i += 3) {
+				ITimeSeriesUnivariate meanSeries = timeSeriesBundle.get(i);
+				ShapeAttributes meanAttributes = timeSeriesBundleShapeAttributes.get(meanSeries);
+				drawScreenPoints(g2, timeSeriesBundlePoints.get(meanSeries), meanAttributes.getColor(),
+						meanAttributes.getStroke(), drawPath);
+			}
 
 		if (showQuartiles && timeSeriesQuartileBundle != null)
 			for (ITimeSeriesUnivariate ts : timeSeriesQuartileBundle) {

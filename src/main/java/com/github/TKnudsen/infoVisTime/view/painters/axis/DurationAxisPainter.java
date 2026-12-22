@@ -78,12 +78,21 @@ public class DurationAxisPainter extends XAxisNumericalPainter<Long> {
 		// mirrors how the calendar-based painters align to month/year boundaries
 		// rather than to the series' own arbitrary start, producing round labels
 		// like "0, 100, 200" instead of "37, 137, 237"
-		long firstTick = ((minV + stepMillis - 1) / stepMillis) * stepMillis;
+		if (stepMillis <= 0)
+			return;
+		long firstTick;
+		try {
+			firstTick = Math.multiplyExact(Math.ceilDiv(minV, stepMillis), stepMillis);
+		} catch (ArithmeticException ex) {
+			return;
+		}
 
 		for (long current = firstTick; current <= maxV; current += stepMillis) {
 			double x = ((current - minV) / (double) span) * width;
 			String label = formatDuration(current, quantization, unitMillis);
 			markerPositionsWithLabels.add(new AbstractMap.SimpleEntry<Double, String>(minPixel + x, label));
+			if (maxV - current < stepMillis)
+				break;
 		}
 	}
 
@@ -96,10 +105,9 @@ public class DurationAxisPainter extends XAxisNumericalPainter<Long> {
 	 */
 	@Override
 	protected String formatTooltipValue(Number worldValue) {
-		long remainder = Math.abs(worldValue.longValue());
-
-		long days = remainder / 86_400_000L;
-		remainder %= 86_400_000L;
+		long value = worldValue.longValue();
+		long days = Math.abs(value / 86_400_000L);
+		long remainder = Math.abs(value % 86_400_000L);
 		long hours = remainder / 3_600_000L;
 		remainder %= 3_600_000L;
 		long minutes = remainder / 60_000L;
@@ -108,6 +116,8 @@ public class DurationAxisPainter extends XAxisNumericalPainter<Long> {
 		long millis = remainder % 1_000L;
 
 		StringBuilder sb = new StringBuilder();
+		if (value < 0)
+			sb.append("-");
 		if (days > 0)
 			sb.append(days).append("d ");
 		if (days > 0 || hours > 0)

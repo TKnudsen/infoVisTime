@@ -67,11 +67,12 @@ public class TimeIntervalsHistogramPainter extends AbstractTimeIntervalsPainter 
 		Paint savedPaint = g2.getPaint();
 		boolean[] selectedOverlap = computePixelHasSelectedOverlap();
 
-		for (int i = firstNonZeroIndex; i < lastNonZeroIndex; i++) {
+		for (int i = firstNonZeroIndex; i <= lastNonZeroIndex; i++) {
+			int next = Math.min(i + 1, lastNonZeroIndex);
 			double y0 = baselineY - pixelColorArray[i] * scale;
-			double y1 = baselineY - pixelColorArray[i + 1] * scale;
+			double y1 = baselineY - pixelColorArray[next] * scale;
 
-			Paint segmentPaint = selectedOverlap[i] || selectedOverlap[i + 1] ? getSelectionColor() : getPaint();
+			Paint segmentPaint = selectedOverlap[i] || selectedOverlap[next] ? getSelectionColor() : getPaint();
 
 			GeneralPath segmentFill = new GeneralPath();
 			segmentFill.moveTo(i, baselineY);

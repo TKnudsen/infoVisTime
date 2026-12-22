@@ -1,7 +1,6 @@
 package com.github.TKnudsen.infoVisTime.view.painters.univariate;
 
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
-import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
  * <p>
@@ -23,7 +22,7 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 public class MirroredHorizonGraphPainter extends HorizonGraphPainter {
 
 	public MirroredHorizonGraphPainter(ITimeSeries<? extends Double> timeSeries) {
-		this(timeSeries, TimeSeriesTools.getMean(timeSeries), 3);
+		this(timeSeries, defaultOrigin(timeSeries), 3);
 	}
 
 	public MirroredHorizonGraphPainter(ITimeSeries<? extends Double> timeSeries, double originValue, int layersCount) {

@@ -3,11 +3,12 @@ package com.github.TKnudsen.infoVisTime.view.panels.univariate;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Paint;
+import java.util.List;
 
 import com.github.TKnudsen.infoVisTime.view.painters.AreaChartPainter;
 import com.github.TKnudsen.infoVisTime.view.panels.TimeSeriesChart;
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
-import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
+import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 
 /**
  * A {@link TimeSeriesChart} hosting a single {@link AreaChartPainter}.
@@ -29,7 +30,8 @@ public class AreaChart extends TimeSeriesChart {
 		painter = new AreaChartPainter(timeSeries, fillColor);
 
 		initializeXAxisPainter(timeSeries.getFirstTimestamp(), timeSeries.getLastTimestamp());
-		initializeYAxisPainter(TimeSeriesTools.getMinValue(timeSeries), TimeSeriesTools.getMaxValue(timeSeries));
+		double[] range = ViewTransformationTools.getObservedValueRange(List.of(timeSeries));
+		initializeYAxisPainter(range[0], range[1]);
 
 		addChartPainter(painter, true, true);
 	}

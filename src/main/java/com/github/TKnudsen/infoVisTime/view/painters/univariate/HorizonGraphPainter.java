@@ -16,7 +16,9 @@ import com.github.TKnudsen.infoVis.view.visualChannels.position.PositionEncoding
 import com.github.TKnudsen.infoVisTime.view.painters.TimeSeriesPainter;
 import com.github.TKnudsen.infoVisTime.view.tools.FillAreaTools;
 import com.github.TKnudsen.infoVisTime.view.tools.FillAttributes;
+import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
+import com.github.TKnudsen.timeseries.data.univariate.TimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
@@ -78,7 +80,7 @@ public class HorizonGraphPainter extends TimeSeriesPainter {
 	private SortedMap<Integer, List<Point2D>> layerScreenPoints;
 
 	public HorizonGraphPainter(ITimeSeries<? extends Double> timeSeries) {
-		this(timeSeries, TimeSeriesTools.getMean(timeSeries), 3);
+		this(timeSeries, defaultOrigin(timeSeries), 3);
 	}
 
 	public HorizonGraphPainter(ITimeSeries<? extends Double> timeSeries, double originValue, int layersCount) {
@@ -89,10 +91,11 @@ public class HorizonGraphPainter extends TimeSeriesPainter {
 			boolean mirrorNegatives) {
 		super(timeSeries);
 
-		this.minGlobal = TimeSeriesTools.getMinValue(timeSeries);
-		this.maxGlobal = TimeSeriesTools.getMaxValue(timeSeries);
+		double[] range = ViewTransformationTools.getObservedValueRange(List.of(timeSeries));
+		this.minGlobal = range[0];
+		this.maxGlobal = range[1];
 
-		if (originValue < minGlobal || originValue > maxGlobal)
+		if (!Double.isFinite(originValue) || originValue < minGlobal || originValue > maxGlobal)
 			throw new IllegalArgumentException(
 					"HorizonGraphPainter: originValue must be between min and max of the time series");
 
@@ -100,6 +103,22 @@ public class HorizonGraphPainter extends TimeSeriesPainter {
 		this.mirrorNegatives = mirrorNegatives;
 
 		setLayersCount(layersCount);
+	}
+
+	/** Computes the existing time-weighted mean while excluding all missing observations. */
+	protected static double defaultOrigin(ITimeSeries<? extends Double> series) {
+		List<Long> timestamps = new ArrayList<>();
+		List<Double> values = new ArrayList<>();
+		for (int i = 0; i < series.size(); i++) {
+			timestamps.add(series.getTimestamp(i));
+			Double value = series.getValue(i);
+			values.add(ViewTransformationTools.isObservedValue(series, value) ? value : null);
+		}
+		double mean = TimeSeriesTools.getMean(new TimeSeriesUnivariate(timestamps, values));
+		if (Double.isFinite(mean))
+			return mean;
+		double[] range = ViewTransformationTools.getObservedValueRange(List.of(series));
+		return range[0] / 2 + range[1] / 2;
 	}
 
 	@Override
@@ -137,9 +156,12 @@ public class HorizonGraphPainter extends TimeSeriesPainter {
 
 		List<Point2D> points = new ArrayList<>();
 		for (int i = 0; i < timeSeries.size(); i++) {
-			double v = timeSeries.getValue(i);
-			if (Double.isNaN(v))
+			Double value = timeSeries.getValue(i);
+			if (!ViewTransformationTools.isObservedValue(timeSeries, value)) {
+				points.add(new Point2D.Double(getXPixelValue(timeSeries.getTimestamp(i)), Double.NaN));
 				continue;
+			}
+			double v = value;
 
 			v = Math.max(localMinMax[0], Math.min(localMinMax[1], v));
 			if (negate)
@@ -222,7 +244,7 @@ public class HorizonGraphPainter extends TimeSeriesPainter {
 	}
 
 	public void setOriginValue(double originValue) {
-		if (originValue < minGlobal || originValue > maxGlobal)
+		if (!Double.isFinite(originValue) || originValue < minGlobal || originValue > maxGlobal)
 			throw new IllegalArgumentException(
 					"HorizonGraphPainter: originValue must be between min and max of the time series");
 

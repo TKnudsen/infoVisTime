@@ -4,8 +4,8 @@ import java.awt.Point;
 import java.awt.Shape;
 import java.awt.geom.RectangularShape;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
@@ -45,7 +45,7 @@ public class TimeSeriesBundleChartWithSeriesSelection extends TimeSeriesBundleCh
 
 	@Override
 	protected void initializeChartPainters(List<ITimeSeriesUnivariate> timeSeriesBundle) {
-		timeSeriesViewTransformation = new HashMap<>();
+		timeSeriesViewTransformation = new IdentityHashMap<>();
 
 		for (ITimeSeriesUnivariate ts : timeSeriesBundle) {
 			TimeSeriesPainterWithSeriesSelection timeSeriesPainter = new TimeSeriesPainterWithSeriesSelection(
@@ -61,7 +61,7 @@ public class TimeSeriesBundleChartWithSeriesSelection extends TimeSeriesBundleCh
 
 	@Override
 	public List<ITimeSeries<? extends Double>> getElementsInRectangle(RectangularShape rectangle) {
-		Set<ITimeSeries<? extends Double>> selectedTimeStamps = new HashSet<>();
+		Set<ITimeSeries<? extends Double>> selectedTimeStamps = Collections.newSetFromMap(new IdentityHashMap<>());
 
 		for (TimeSeriesPainter painter : timeSeriesViewTransformation.values())
 			selectedTimeStamps
@@ -72,7 +72,7 @@ public class TimeSeriesBundleChartWithSeriesSelection extends TimeSeriesBundleCh
 
 	@Override
 	public List<ITimeSeries<? extends Double>> getElementsInShape(Shape shape) {
-		Set<ITimeSeries<? extends Double>> selectedTimeStamps = new HashSet<>();
+		Set<ITimeSeries<? extends Double>> selectedTimeStamps = Collections.newSetFromMap(new IdentityHashMap<>());
 
 		for (TimeSeriesPainter painter : timeSeriesViewTransformation.values())
 			selectedTimeStamps
@@ -83,7 +83,7 @@ public class TimeSeriesBundleChartWithSeriesSelection extends TimeSeriesBundleCh
 
 	@Override
 	public List<ITimeSeries<? extends Double>> getElementsAtPoint(Point p) {
-		Set<ITimeSeries<? extends Double>> selectedTimeStamps = new HashSet<>();
+		Set<ITimeSeries<? extends Double>> selectedTimeStamps = Collections.newSetFromMap(new IdentityHashMap<>());
 
 		for (TimeSeriesPainter painter : timeSeriesViewTransformation.values())
 			selectedTimeStamps.addAll(((TimeSeriesPainterWithSeriesSelection) painter).getElementsAtPoint(p));

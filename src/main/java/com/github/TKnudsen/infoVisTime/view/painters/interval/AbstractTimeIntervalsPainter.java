@@ -183,7 +183,9 @@ public abstract class AbstractTimeIntervalsPainter extends XAxisNumericalChartPa
 	 * immediately laid out and drawn.
 	 */
 	public void setXAxisPainter(XAxisNumericalPainter<Long> xAxisPainter) {
-		this.xAxisPainter = xAxisPainter;
+		this.xAxisPainter = java.util.Objects.requireNonNull(xAxisPainter, "xAxisPainter");
+		startTime = xAxisPainter.getMinValue();
+		endTime = xAxisPainter.getMaxValue();
 		setRectangle(getRectangle());
 	}
 

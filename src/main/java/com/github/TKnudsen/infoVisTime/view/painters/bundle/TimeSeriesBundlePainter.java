@@ -7,7 +7,7 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.LinkedHashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -87,11 +87,11 @@ public class TimeSeriesBundlePainter extends TimeSeriesPainter {
 	}
 
 	protected void initializeBundleShapeAndFillAttributes() {
-		timeSeriesBundleShapeAttributes = new LinkedHashMap<>();
+		timeSeriesBundleShapeAttributes = new IdentityHashMap<>();
 		for (ITimeSeriesUnivariate ts : timeSeriesBundle)
 			timeSeriesBundleShapeAttributes.put(ts, new ShapeAttributes(getPaint(), stroke));
 
-		timeSeriesBundleFillAttributes = new LinkedHashMap<>();
+		timeSeriesBundleFillAttributes = new IdentityHashMap<>();
 		for (ITimeSeriesUnivariate ts : timeSeriesBundle)
 			timeSeriesBundleFillAttributes.put(ts, new ArrayList<>(Arrays.asList(new FillAttributes())));
 	}
@@ -103,7 +103,7 @@ public class TimeSeriesBundlePainter extends TimeSeriesPainter {
 		if (rectangle == null)
 			return;
 
-		timeSeriesBundlePoints = new LinkedHashMap<>();
+		timeSeriesBundlePoints = new IdentityHashMap<>();
 		for (ITimeSeriesUnivariate ts : timeSeriesBundle) {
 			List<Point2D> points = mapToScreenPoints(ts);
 			timeSeriesBundlePoints.put(ts, points);

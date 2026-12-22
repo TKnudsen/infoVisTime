@@ -3,7 +3,7 @@ package com.github.TKnudsen.infoVisTime.view.panels.bundle;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Paint;
-import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -55,7 +55,7 @@ public class TimeSeriesBundleChart extends TimeSeriesChart {
 	}
 
 	protected void initializeChartPainters(List<ITimeSeriesUnivariate> timeSeriesBundle) {
-		timeSeriesViewTransformation = new HashMap<>();
+		timeSeriesViewTransformation = new IdentityHashMap<>();
 
 		for (ITimeSeriesUnivariate ts : timeSeriesBundle) {
 			TimeSeriesPainterWithPointSelection timeSeriesPainter = new TimeSeriesPainterWithPointSelection(ts);

@@ -1,6 +1,5 @@
 package com.github.TKnudsen.infoVisTime.view.painters.color;
 
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Paint;
 import java.awt.geom.Rectangle2D;
@@ -10,27 +9,31 @@ import java.util.function.Function;
 
 import com.github.TKnudsen.infoVis.view.painters.ChartPainter;
 import com.github.TKnudsen.infoVis.view.tools.DisplayTools;
+import com.github.TKnudsen.infoVis.view.visualChannels.position.IPositionEncodingFunction;
 import com.github.TKnudsen.infoVis.view.visualChannels.position.PositionEncodingFunction;
+import com.github.TKnudsen.infoVis.view.visualChannels.position.x.IXPositionEncoding;
 
 /**
+ * <p>
  * Draws one vertical, full-height colored line per timestamp -- e.g. for
  * showing discrete events, states, or categories distributed over time as a
  * colored strip. Not a chart of numeric values: there is no Y-axis meaning,
- * only the X position (time) and the paint at that position. Positions
- * itself via its own [minTime, maxTime] -> pixel mapping rather than owning
- * an axis painter, so the enclosing chart's own X-axis (drawn separately)
- * stays the only axis rendered -- an earlier version drew a second, competing
- * axis of its own.
+ * only the X position (time) and the paint at that position. Uses the enclosing
+ * chart's X encoding when supplied, or its own [minTime, maxTime] mapping when
+ * used independently.
+ * </p>
  *
+ * @version 1.0
  * @since 2026
  */
-public class TimeSeriesColorOverTimePainter extends ChartPainter {
+public class TimeSeriesColorOverTimePainter extends ChartPainter implements IXPositionEncoding {
 
 	private final List<Long> timeStamps;
 
 	private final Function<? super Long, ? extends Paint> colorMapping;
 
-	private final PositionEncodingFunction xPositionEncodingFunction;
+	private IPositionEncodingFunction xPositionEncodingFunction;
+	private boolean externalXEncoding;
 
 	private final long minTime;
 	private final long maxTime;
@@ -90,7 +93,7 @@ public class TimeSeriesColorOverTimePainter extends ChartPainter {
 	public void setRectangle(Rectangle2D rectangle) {
 		super.setRectangle(rectangle);
 
-		if (rectangle == null)
+		if (rectangle == null || externalXEncoding)
 			return;
 
 		xPositionEncodingFunction.setMinPixel(rectangle.getMinX());
@@ -98,24 +101,34 @@ public class TimeSeriesColorOverTimePainter extends ChartPainter {
 	}
 
 	@Override
+	public void setXPositionEncodingFunction(IPositionEncodingFunction function) {
+		xPositionEncodingFunction = Objects.requireNonNull(function, "function");
+		externalXEncoding = true;
+	}
+
+	@Override
 	public void draw(Graphics2D g2) {
 		if (getRectangle() == null)
 			return;
 
-		Color originalColor = g2.getColor();
+		Graphics2D graphics = (Graphics2D) g2.create();
+		try {
+			graphics.clip(getRectangle());
 
-		double minY = getRectangle().getMinY();
-		double maxY = getRectangle().getMaxY();
+			double minY = getRectangle().getMinY();
+			double maxY = getRectangle().getMaxY();
 
-		for (Long timeStamp : timeStamps) {
-			double xPos = xPositionEncodingFunction.apply(timeStamp);
-			Paint color = colorMapping.apply(timeStamp);
+			for (Long timeStamp : timeStamps) {
+				double xPos = xPositionEncodingFunction.apply(timeStamp);
+				Paint color = colorMapping.apply(timeStamp);
 
-			g2.setPaint(color);
-			DisplayTools.drawLine(g2, xPos, minY, xPos, maxY);
+				graphics.setPaint(color);
+				DisplayTools.drawLine(graphics, xPos, minY, xPos, maxY);
+			}
+
+		} finally {
+			graphics.dispose();
 		}
-
-		g2.setColor(originalColor);
 	}
 
 }
