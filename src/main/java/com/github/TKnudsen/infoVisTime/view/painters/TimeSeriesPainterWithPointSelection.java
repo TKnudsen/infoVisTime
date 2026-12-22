@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
+import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 import com.github.TKnudsen.infoVis.view.interaction.IClickSelection;
 import com.github.TKnudsen.infoVis.view.interaction.IRectangleSelection;
 import com.github.TKnudsen.infoVis.view.interaction.ISelectionVisualizer;
@@ -48,7 +49,8 @@ public class TimeSeriesPainterWithPointSelection extends TimeSeriesPainter
 
 		// iteration over indices is less expensive than over time stamps
 		for (int i = 0; i < timeSeries.size(); i++)
-			if (shape.contains(getXPixelValue(timeSeries.getTimestamp(i)), getYPixelValue(timeSeries.getValue(i))))
+			if (ViewTransformationTools.isObservedValue(timeSeries, timeSeries.getValue(i))
+					&& shape.contains(getXPixelValue(timeSeries.getTimestamp(i)), getYPixelValue(timeSeries.getValue(i))))
 				elements.add(timeSeries.getTimestamp(i));
 
 		return elements;

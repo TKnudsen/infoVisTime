@@ -6,7 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.Paint;
 import java.awt.Point;
 import java.awt.Stroke;
-import java.awt.geom.GeneralPath;
+import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.List;
@@ -30,7 +30,6 @@ import com.github.TKnudsen.infoVisTime.view.tools.FillAreaTools;
 import com.github.TKnudsen.infoVisTime.view.tools.FillAttributes;
 import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
-import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
  * <p>
@@ -60,7 +59,6 @@ public class TimeSeriesPainter extends ChartPainter
 
 	// input data
 	protected final ITimeSeries<? extends Double> timeSeries;
-	private final boolean containsNaN;
 
 	// screen coordinates of input data
 	// maybe a Map<Long,Point2D> would ease selection drawing
@@ -109,14 +107,12 @@ public class TimeSeriesPainter extends ChartPainter
 	public TimeSeriesPainter(ITimeSeries<? extends Double> timeSeries) {
 		this.timeSeries = timeSeries;
 
-		containsNaN = TimeSeriesTools.containsNaN(timeSeries);
-
 		initializePositionEncodingFunctions();
 	}
 
 	private void initializePositionEncodingFunctions() {
 		StatisticsSupport xStatistics = new StatisticsSupport(timeSeries.getTimestamps());
-		StatisticsSupport yStatistics = new StatisticsSupport(timeSeries.getValues());
+		double[] valueRange = ViewTransformationTools.getObservedValueRange(List.of(timeSeries));
 
 		// use dummy axis scaling for NaN values only to make painter more robust
 		double minX = (Double.isNaN(xStatistics.getMin())) ? 0.0 : xStatistics.getMin();
@@ -125,8 +121,8 @@ public class TimeSeriesPainter extends ChartPainter
 		this.xPositionEncodingFunction.addPositionEncodingFunctionListener(myPositionEncodingFunctionListener);
 
 		// use dummy axis scaling for NaN values only to make painter more robust
-		double minY = (Double.isNaN(yStatistics.getMin())) ? 0.0 : yStatistics.getMin();
-		double maxY = (Double.isNaN(yStatistics.getMax())) ? 1.0 : yStatistics.getMax();
+		double minY = valueRange[0];
+		double maxY = valueRange[1];
 		this.yPositionEncodingFunction = new PositionEncodingFunction(minY, maxY, 0d, 1d, true);
 		this.yPositionEncodingFunction.addPositionEncodingFunctionListener(myPositionEncodingFunctionListener);
 	}
@@ -146,10 +142,7 @@ public class TimeSeriesPainter extends ChartPainter
 		// lazy variant to save time in the initialization phase
 		timeSeriesScreenData = null;
 
-		if (containsNaN)
-			refreshNaNScreenData(timeSeries, timeSeriesNaNScreenData);
-		else
-			timeSeriesNaNScreenData.clear();
+		refreshNaNScreenData(timeSeries, timeSeriesNaNScreenData);
 
 		// stroke width...
 		if (allowStrokeLOD) {
@@ -195,7 +188,7 @@ public class TimeSeriesPainter extends ChartPainter
 			Long l = timeSeries.getTimestamp(i);
 			Double d = timeSeries.getValue(i);
 
-			if (!Double.isNaN(d))
+			if (ViewTransformationTools.isObservedValue(timeSeries, d))
 				continue;
 
 			if (l == lastNaN)
@@ -209,32 +202,32 @@ public class TimeSeriesPainter extends ChartPainter
 
 	@Override
 	public void draw(Graphics2D g2) {
-		super.draw(g2);
-
-		Color c = g2.getColor();
-
-		if (drawNaN)
-			drawNaNs(g2);
-
-		drawSelection(g2);
-
-		drawChart(g2, isDrawPath(), isDrawDots());
-
-		g2.setColor(c);
+		if (getChartRectangle() == null)
+			return;
+		Graphics2D graphics = (Graphics2D) g2.create();
+		try {
+			super.draw(graphics);
+			drawChart(graphics, isDrawPath(), isDrawDots());
+			if (drawNaN)
+				drawNaNs(graphics);
+			drawSelection(graphics);
+		} finally {
+			graphics.dispose();
+		}
 	}
 
 	private void drawSelection(Graphics2D g2) {
-		Color c = g2.getColor();
+		Paint c = g2.getPaint();
 		Stroke s = g2.getStroke();
 
 		if (selectedFunctionLong != null)
 			for (int i = 0; i < timeSeries.size(); i++) {
 				Long l = timeSeries.getTimestamp(i);
-				if (selectedFunctionLong.apply(l)) {
+				if (Boolean.TRUE.equals(selectedFunctionLong.apply(l))) {
 					Double d = timeSeries.getValue(i);
 
 					Point2D point = null;
-					if (Double.isNaN(d))
+					if (!ViewTransformationTools.isObservedValue(timeSeries, d))
 						point = new Point2D.Double(getXPixelValue(l), getChartRectangle().getCenterY());
 					else
 						point = new Point2D.Double(getXPixelValue(l), getYPixelValue(d));
@@ -244,13 +237,13 @@ public class TimeSeriesPainter extends ChartPainter
 
 					double radius = sizeEncodingFunction.apply(point);
 					Paint color = (useSelectionColor) ? getSelectionColor() : getPaint();
-					g2.setColor((Color) color);
+					g2.setPaint(color);
 					DisplayTools.drawPoint(g2, point.getX(), point.getY(), radius, true);
 				}
 			}
 
 		g2.setStroke(s);
-		g2.setColor(c);
+		g2.setPaint(c);
 	}
 
 	/**
@@ -270,7 +263,8 @@ public class TimeSeriesPainter extends ChartPainter
 		if (timeSeriesScreenData == null) {
 			timeSeriesScreenData = ViewTransformationTools.calculateScreenData(timeSeries, xPositionEncodingFunction,
 					yPositionEncodingFunction);
-			timeSeriesScreenData = ViewTransformationTools.calculateScreenDataAggregation(timeSeriesScreenData);
+			if (enableVisualAggregationX)
+				timeSeriesScreenData = ViewTransformationTools.calculateScreenDataAggregation(timeSeriesScreenData);
 
 			if (fillTimeSeries)
 				for (FillAttributes fillAttributes : fillAttributesList)
@@ -305,86 +299,43 @@ public class TimeSeriesPainter extends ChartPainter
 		g2.setPaint(savedPaint);
 	}
 
-	/**
-	 * Maps {@code series} to screen points through this painter's own position
-	 * encoding, skipping NaN values entirely (no gap placeholder) rather than
-	 * inserting one. Shared by auxiliary-series painters that map more than one
-	 * series through the same encoding as the main one -- an uncertainty band's
-	 * lower/upper bounds, a multivariate bundle's secondary series.
-	 */
+	/** Maps an auxiliary series through the shared encoding, retaining missing-value gaps. */
 	protected List<Point2D> mapToScreenPoints(ITimeSeries<? extends Double> series) {
-		List<Point2D> points = new java.util.ArrayList<>();
-		for (int i = 0; i < series.size(); i++) {
-			Double value = series.getValue(i);
-			if (Double.isNaN(value))
-				continue;
-			points.add(new Point2D.Double(getXPixelValue(series.getTimestamp(i)), getYPixelValue(value)));
-		}
-		return points;
+		return ViewTransformationTools.calculateScreenData(series, xPositionEncodingFunction, yPositionEncodingFunction);
 	}
 
-	/**
-	 * Draws {@code points} as a connected line ({@code drawPath}) or discrete
-	 * segments, clamped to the chart rectangle: a segment is skipped only when both
-	 * endpoints fall outside the rectangle on the same side; one that partially
-	 * crosses the boundary is clamped and drawn, and a path broken by a skipped
-	 * segment resumes with a fresh {@code moveTo} rather than jumping diagonally
-	 * across the gap. Shared by every painter in this package that draws a
-	 * screen-mapped series as a line -- the sole line-drawing algorithm, used here
-	 * for the main series and by auxiliary-series painters (a multivariate bundle's
-	 * secondary series, an uncertainty band's bounds) for theirs. Per-point dots
-	 * are drawn by the caller, not here -- dot sizing is instance/context-specific
-	 * (see this class's own {@link #drawChart}).
-	 */
+	/** Draws original segment geometry through the chart clip, breaking paths at missing observations. */
 	protected void drawScreenPoints(Graphics2D g2, List<Point2D> points, Paint paint, Stroke lineStroke,
 			boolean drawPath) {
 		if (points == null || points.size() < 2 || getChartRectangle() == null)
 			return;
-
-		double xMin = getChartRectangle().getX();
-		double xMax = getChartRectangle().getMaxX();
-		double yMin = getChartRectangle().getY();
-		double yMax = getChartRectangle().getMaxY();
-
-		Paint savedPaint = g2.getPaint();
-		Stroke savedStroke = g2.getStroke();
-
-		g2.setPaint(paint);
-		g2.setStroke(lineStroke);
-
-		GeneralPath gp = drawPath ? new GeneralPath() : null;
-		boolean pathBroken = true;
-
-		for (int i = 0; i < points.size() - 1; i++) {
-			Point2D p0 = points.get(i);
-			Point2D p1 = points.get(i + 1);
-
-			if (p0.getX() < xMin && p1.getX() < xMin || p0.getX() > xMax && p1.getX() > xMax
-					|| p0.getY() < yMin && p1.getY() < yMin || p0.getY() > yMax && p1.getY() > yMax) {
-				pathBroken = true;
-				continue;
-			}
-
-			double x0 = Math.max(xMin, Math.min(xMax, p0.getX()));
-			double y0 = Math.max(yMin, Math.min(yMax, p0.getY()));
-			double x1 = Math.max(xMin, Math.min(xMax, p1.getX()));
-			double y1 = Math.max(yMin, Math.min(yMax, p1.getY()));
-
-			if (drawPath) {
-				if (pathBroken) {
-					gp.moveTo((float) x0, (float) y0);
-					pathBroken = false;
+		Graphics2D graphics = (Graphics2D) g2.create();
+		try {
+			graphics.clip(getChartRectangle());
+			graphics.setPaint(paint);
+			graphics.setStroke(lineStroke);
+			Path2D path = new Path2D.Double();
+			boolean pathBroken = true;
+			for (int i = 0; i < points.size() - 1; i++) {
+				Point2D from = points.get(i);
+				Point2D to = points.get(i + 1);
+				if (!ViewTransformationTools.isFinitePoint(from) || !ViewTransformationTools.isFinitePoint(to)) {
+					pathBroken = true;
+					continue;
 				}
-				gp.lineTo((float) x1, (float) y1);
-			} else
-				DisplayTools.drawLine(g2, x0, y0, x1, y1);
+				if (drawPath) {
+					if (pathBroken)
+						path.moveTo(from.getX(), from.getY());
+					path.lineTo(to.getX(), to.getY());
+					pathBroken = false;
+				} else
+					DisplayTools.drawLine(graphics, from.getX(), from.getY(), to.getX(), to.getY());
+			}
+			if (drawPath)
+				graphics.draw(path);
+		} finally {
+			graphics.dispose();
 		}
-
-		if (drawPath && gp != null)
-			DisplayTools.drawShape(g2, gp, false);
-
-		g2.setPaint(savedPaint);
-		g2.setStroke(savedStroke);
 	}
 
 	/**
@@ -565,6 +516,7 @@ public class TimeSeriesPainter extends ChartPainter
 	@Override
 	public void setEnableVisualAggregationX(boolean enableVisualAggregationX) {
 		this.enableVisualAggregationX = enableVisualAggregationX;
+		timeSeriesScreenData = null;
 	}
 
 	@Override

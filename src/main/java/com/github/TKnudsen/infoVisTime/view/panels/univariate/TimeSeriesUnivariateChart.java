@@ -8,6 +8,7 @@ import java.awt.geom.RectangularShape;
 import java.util.List;
 import java.util.function.Function;
 
+import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 import com.github.TKnudsen.infoVisTime.view.interfaces.IVisualAggregationX;
 import com.github.TKnudsen.infoVisTime.view.painters.TimeSeriesPainterWithPointSelection;
 import com.github.TKnudsen.infoVisTime.view.panels.TimeSeriesChart;
@@ -21,7 +22,6 @@ import com.github.TKnudsen.infoVis.view.visualChannels.position.x.IXPositionEnco
 import com.github.TKnudsen.infoVis.view.visualChannels.position.y.IYPositionEncoding;
 import com.github.TKnudsen.infoVis.view.visualChannels.size.impl.SizeEncodingFunction;
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
-import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
  * A {@link TimeSeriesChart} hosting a single
@@ -48,7 +48,8 @@ public class TimeSeriesUnivariateChart extends TimeSeriesChart
 		timeSeriesPainter.setSizeEncodingFunction(new SizeEncodingFunction<>(this));
 
 		initializeXAxisPainter(timeSeries.getFirstTimestamp(), timeSeries.getLastTimestamp());
-		initializeYAxisPainter(TimeSeriesTools.getMinValue(timeSeries), TimeSeriesTools.getMaxValue(timeSeries));
+		double[] valueRange = ViewTransformationTools.getObservedValueRange(List.of(timeSeries));
+		initializeYAxisPainter(valueRange[0], valueRange[1]);
 
 		// registers the x-axis and y-axis mappings
 		addChartPainter(timeSeriesPainter, true, true);

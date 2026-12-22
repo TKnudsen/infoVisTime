@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 import com.github.TKnudsen.infoVisTime.view.painters.TimeSeriesPainterWithPointSelection;
 import com.github.TKnudsen.infoVisTime.view.painters.TimeSeriesPainter;
 import com.github.TKnudsen.infoVisTime.view.panels.TimeSeriesChart;
@@ -47,8 +48,8 @@ public class TimeSeriesBundleChart extends TimeSeriesChart {
 		initializeXAxisPainter(TimeSeriesTools.getMinStart(timeSeriesBundle),
 				TimeSeriesTools.getMaxEnd(timeSeriesBundle));
 
-		initializeYAxisPainter(TimeSeriesTools.getMinValue(timeSeriesBundle),
-				TimeSeriesTools.getMaxValue(timeSeriesBundle));
+		double[] valueRange = ViewTransformationTools.getObservedValueRange(timeSeriesBundle);
+		initializeYAxisPainter(valueRange[0], valueRange[1]);
 
 		initializeChartPainters(timeSeriesBundle);
 	}

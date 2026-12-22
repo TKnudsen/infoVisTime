@@ -1,12 +1,13 @@
 package com.github.TKnudsen.infoVisTime.view.panels.univariate;
 
 import java.awt.Color;
+import java.util.List;
 
 import com.github.TKnudsen.infoVisTime.view.painters.axis.ImportantTimeStampsPainter;
 import com.github.TKnudsen.ComplexDataObject.data.time.TimeQuantization;
 import com.github.TKnudsen.infoVis.view.painters.string.TitlePainter;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
-import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
+import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 
 /**
  * <p>
@@ -58,8 +59,9 @@ public class TimeSeriesUnivariateCharts {
 		chart.setYAxisLegendWidth(35);
 
 		// add zero level where useful
-		double max = TimeSeriesTools.getMaxValue(ts);
-		double min = TimeSeriesTools.getMinValue(ts);
+		double[] range = ViewTransformationTools.getObservedValueRange(List.of(ts));
+		double min = range[0];
+		double max = range[1];
 		if (max > 0 && min > 0)
 			chart.setYAxisMinValue(0.0);
 		if (max < 0 && min < 0)

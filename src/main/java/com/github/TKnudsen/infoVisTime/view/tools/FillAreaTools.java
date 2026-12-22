@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 import com.github.TKnudsen.infoVis.view.painters.axis.numerical.YAxisNumericalPainter;
 import com.github.TKnudsen.infoVis.view.tools.DisplayTools;
 import com.github.TKnudsen.infoVis.view.visualChannels.position.IPositionEncodingFunction;
@@ -157,6 +158,16 @@ public final class FillAreaTools {
 
 		for (int i = 0; i < screenPoints.size(); i++) {
 			Point2D point = screenPoints.get(i);
+			if (!ViewTransformationTools.isFinitePoint(point)) {
+				if (currentPath != null && lastPoint != null) {
+					closePath(currentPath, lastPoint.getX(), floorPx, pathStartPoint.getX());
+					fillPaths.add(currentPath);
+					fillBaseLines.add(baseline(pathStartPoint, lastPoint.getX(), floorPx));
+					currentPath = null;
+				}
+				lastPoint = null;
+				continue;
+			}
 			boolean isLast = (i == screenPoints.size() - 1);
 
 			double xs = point.getX();

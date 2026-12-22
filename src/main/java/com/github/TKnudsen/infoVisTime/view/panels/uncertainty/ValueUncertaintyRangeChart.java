@@ -1,13 +1,14 @@
 package com.github.TKnudsen.infoVisTime.view.panels.uncertainty;
 
+import java.util.List;
 import java.awt.BasicStroke;
 import java.awt.Paint;
 
+import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 import com.github.TKnudsen.infoVis.view.visualChannels.ShapeAttributes;
 import com.github.TKnudsen.infoVisTime.view.painters.uncertainty.ValueUncertaintyRangePainter;
 import com.github.TKnudsen.infoVisTime.view.panels.TimeSeriesChart;
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
-import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
  * Shared base for a {@link TimeSeriesChart} hosting a single
@@ -37,11 +38,8 @@ public abstract class ValueUncertaintyRangeChart extends TimeSeriesChart {
 
 		initializeXAxisPainter(timeSeries.getFirstTimestamp(), timeSeries.getLastTimestamp());
 
-		double min = Math.min(TimeSeriesTools.getMinValue(timeSeries),
-				Math.min(TimeSeriesTools.getMinValue(lowerBound), TimeSeriesTools.getMinValue(upperBound)));
-		double max = Math.max(TimeSeriesTools.getMaxValue(timeSeries),
-				Math.max(TimeSeriesTools.getMaxValue(lowerBound), TimeSeriesTools.getMaxValue(upperBound)));
-		initializeYAxisPainter(min, max);
+		double[] valueRange = ViewTransformationTools.getObservedValueRange(List.of(timeSeries, lowerBound, upperBound));
+		initializeYAxisPainter(valueRange[0], valueRange[1]);
 
 		addChartPainter(painter, true, true);
 	}

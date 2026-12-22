@@ -1,12 +1,10 @@
 package com.github.TKnudsen.infoVisTime.view.painters.uncertainty;
 
-import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Stroke;
 import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
-import java.util.List;
 
+import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 import com.github.TKnudsen.infoVis.view.visualChannels.ShapeAttributes;
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
 
@@ -56,38 +54,39 @@ public class ArrowValueUncertaintyRangePainter extends ValueUncertaintyRangePain
 
 	@Override
 	protected void drawUpperBound(Graphics2D g2) {
-		drawArrowSeries(g2, upperBoundPoints, getUpperBoundShapeAttributes());
+		drawArrowSeries(g2, upperBound, getUpperBoundShapeAttributes());
 	}
 
 	@Override
 	protected void drawLowerBound(Graphics2D g2) {
-		drawArrowSeries(g2, lowerBoundPoints, getLowerBoundShapeAttributes());
+		drawArrowSeries(g2, lowerBound, getLowerBoundShapeAttributes());
 	}
 
-	private void drawArrowSeries(Graphics2D g2, List<Point2D> targetPoints, ShapeAttributes shapeAttributes) {
-		if (shapeAttributes == null || shapeAttributes.getColor() == null)
+	/** Pairs raw observations by exact timestamp, independently of line aggregation or missing bounds. */
+	private void drawArrowSeries(Graphics2D g2, ITimeSeries<? extends Double> bound, ShapeAttributes attributes) {
+		if (attributes == null || attributes.getColor() == null || getChartRectangle() == null)
 			return;
-		if (timeSeriesScreenData == null || timeSeriesScreenData.isEmpty())
-			return;
-		if (targetPoints == null || targetPoints.isEmpty())
-			return;
-
-		if (timeSeriesScreenData.size() != targetPoints.size()) {
-			System.err.println("ArrowValueUncertaintyRangePainter: data inconsistent");
-			return;
+		Graphics2D graphics = (Graphics2D) g2.create();
+		try {
+			graphics.clip(getChartRectangle());
+			graphics.setPaint(attributes.getColor());
+			graphics.setStroke(attributes.getStroke());
+			for (int i = 0; i < timeSeries.size(); i++) {
+				long timestamp = timeSeries.getTimestamp(i);
+				Double value = timeSeries.getValue(i);
+				if (!ViewTransformationTools.isObservedValue(timeSeries, value) || !bound.containsTimestamp(timestamp))
+					continue;
+				Double limit = bound.getValue(timestamp, false);
+				if (!ViewTransformationTools.isObservedValue(bound, limit))
+					continue;
+				Point2D from = new Point2D.Double(getXPixelValue(timestamp), getYPixelValue(value));
+				Point2D to = new Point2D.Double(getXPixelValue(timestamp), getYPixelValue(limit));
+				if (ViewTransformationTools.isFinitePoint(from) && ViewTransformationTools.isFinitePoint(to))
+					drawArrow(graphics, from, to);
+			}
+		} finally {
+			graphics.dispose();
 		}
-
-		Color savedColor = g2.getColor();
-		Stroke savedStroke = g2.getStroke();
-
-		g2.setPaint(shapeAttributes.getColor());
-		g2.setStroke(shapeAttributes.getStroke());
-
-		for (int i = 0; i < targetPoints.size(); i++)
-			drawArrow(g2, timeSeriesScreenData.get(i), targetPoints.get(i));
-
-		g2.setColor(savedColor);
-		g2.setStroke(savedStroke);
 	}
 
 	/**

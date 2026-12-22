@@ -20,176 +20,99 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
  */
 public class ViewTransformationTools {
 
-	/**
-	 * refreshes the screen coordinates for the time series given in world
-	 * coordinates.
-	 * 
-	 * @param timeSeries
-	 * @param targetTimeSeriesScreenData the object that stores the screen data
-	 */
+	/** Returns whether an observation is finite and is not the series' missing sentinel. */
+	public static boolean isObservedValue(ITimeSeries<? extends Double> series, Double value) {
+		return value != null && Double.isFinite(value)
+				&& (series.getMissingValueIndicator() == null
+						|| !MathFunctions.compareDoubles(value, series.getMissingValueIndicator()));
+	}
+
+	/** Returns observed bounds, falling back to [0, 1] if no finite observations exist. */
+	public static double[] getObservedValueRange(Iterable<? extends ITimeSeries<? extends Double>> series) {
+		double min = Double.POSITIVE_INFINITY;
+		double max = Double.NEGATIVE_INFINITY;
+		for (ITimeSeries<? extends Double> item : series)
+			for (Double value : item.getValues())
+				if (isObservedValue(item, value)) {
+					min = Math.min(min, value);
+					max = Math.max(max, value);
+				}
+		return min == Double.POSITIVE_INFINITY ? new double[] { 0, 1 } : new double[] { min, max };
+	}
+
+	/** Returns whether a mapped point can be rendered; non-finite points mark gaps. */
+	public static boolean isFinitePoint(Point2D point) {
+		return point != null && Double.isFinite(point.getX()) && Double.isFinite(point.getY());
+	}
+
+	/** Maps observations while retaining one non-finite gap marker per missing observation. */
 	public static final void refreshScreenData(ITimeSeries<? extends Double> timeSeries,
 			final List<Point2D> targetTimeSeriesScreenData, IPositionEncodingFunction xAxisMapping,
 			IPositionEncodingFunction yAxisMapping) {
-
 		targetTimeSeriesScreenData.clear();
-
 		if (timeSeries == null)
 			return;
-
 		for (int i = 0; i < timeSeries.size(); i++) {
-			Long l = timeSeries.getTimestamp(i);
-			Double d = timeSeries.getValue(i);
-
-			if (Double.isNaN(d))
-				continue;
-
-			targetTimeSeriesScreenData.add(new Point2D.Double(xAxisMapping.apply(l), yAxisMapping.apply(d)));
+			Double value = timeSeries.getValue(i);
+			double x = xAxisMapping.apply(timeSeries.getTimestamp(i));
+			double y = isObservedValue(timeSeries, value) ? yAxisMapping.apply(value) : Double.NaN;
+			targetTimeSeriesScreenData.add(new Point2D.Double(x, y));
 		}
 	}
 
-	/**
-	 * calculates the screen coordinates for the time series given in world
-	 * coordinates.
-	 * 
-	 * @param timeSeries
-	 * @param xAxisMapping
-	 * @param yAxisMapping
-	 */
+	/** Maps a series without connecting observations across missing values. */
 	public static final List<Point2D> calculateScreenData(ITimeSeries<? extends Double> timeSeries,
 			IPositionEncodingFunction xAxisMapping, IPositionEncodingFunction yAxisMapping) {
+		List<Point2D> points = new ArrayList<>();
+		refreshScreenData(timeSeries, points, xAxisMapping, yAxisMapping);
+		return points;
+	}
 
-		List<Point2D> targetTimeSeriesScreenData = new ArrayList<>();
+	/** In-place counterpart of {@link #calculateScreenDataAggregation(List)}. */
+	public static final void aggregateScreenData(final List<Point2D> points) {
+		List<Point2D> aggregated = calculateScreenDataAggregation(points);
+		points.clear();
+		points.addAll(aggregated);
+	}
 
-		if (timeSeries == null)
-			return targetTimeSeriesScreenData;
-
-		for (int i = 0; i < timeSeries.size(); i++) {
-			Long l = timeSeries.getTimestamp(i);
-			Double d = timeSeries.getValue(i);
-
-			if (Double.isNaN(d))
+	/**
+	 * Averages consecutive points less than one pixel from the bucket's first X coordinate.
+	 * Exact one-pixel boundaries start a new bucket. Gaps and each continuous run's original
+	 * endpoints are retained, including when an entire run occupies less than one pixel.
+	 */
+	public static final List<Point2D> calculateScreenDataAggregation(final List<Point2D> points) {
+		List<Point2D> result = new ArrayList<>();
+		int start = 0;
+		while (start < points.size()) {
+			if (!isFinitePoint(points.get(start))) {
+				result.add(points.get(start++));
 				continue;
-
-			targetTimeSeriesScreenData.add(new Point2D.Double(xAxisMapping.apply(l), yAxisMapping.apply(d)));
-		}
-
-		return targetTimeSeriesScreenData;
-	}
-
-	/**
-	 * Aggregates points sharing the same pixel value in x-direction (temporal
-	 * domain)
-	 * 
-	 * @param targetTimeSeriesScreenData
-	 */
-	public static final void aggregateScreenData(final List<Point2D> targetTimeSeriesScreenData) {
-
-		int i = 0;
-
-		List<Double> valuesX = null;
-		List<Double> valuesY = null;
-
-		while (i < targetTimeSeriesScreenData.size()) {
-			if (valuesX == null) {
-				// start new test series at a new x location
-				valuesX = new ArrayList<>();
-				valuesX.add(targetTimeSeriesScreenData.get(i).getX());
-				valuesY = new ArrayList<>();
-				valuesY.add(targetTimeSeriesScreenData.get(i).getY());
-			} else if (valuesX.get(0) + 1 > targetTimeSeriesScreenData.get(i).getX()) {
-				// add value to the current aggregation
-				valuesX.add(targetTimeSeriesScreenData.get(i).getX());
-				valuesY.add(targetTimeSeriesScreenData.get(i).getY());
 			}
-
-			if (i + 1 == targetTimeSeriesScreenData.size()
-					|| valuesX.get(0) + 1 < targetTimeSeriesScreenData.get(i + 1).getX()) {
-
-				// aggregation phase ended. check whether aggregation data is available
-				if (valuesY.size() > 1) {
-					// remove existing values, add aggregated value instead
-					i -= (valuesX.size() - 1);
-					for (int j = 0; j < valuesX.size(); j++)
-						targetTimeSeriesScreenData.remove(i);
-
-					double valueX = MathFunctions.getMean(valuesX);
-					double valueY = MathFunctions.getMean(valuesY);
-					targetTimeSeriesScreenData.add(i, new Point2D.Double(valueX, valueY));
+			int end = start;
+			while (end < points.size() && isFinitePoint(points.get(end)))
+				end++;
+			int resultStart = result.size();
+			for (int i = start; i < end;) {
+				Point2D first = points.get(i);
+				double x = first.getX();
+				double y = first.getY();
+				int next = i + 1;
+				while (next < end && Math.abs(points.get(next).getX() - first.getX()) < 1) {
+					int count = next - i + 1;
+					x += (points.get(next).getX() - x) / count;
+					y += (points.get(next).getY() - y) / count;
+					next++;
 				}
-
-				// in any case: reset aggregation containers
-				valuesX = null;
-				valuesY = null;
+				result.add(new Point2D.Double(x, y));
+				i = next;
 			}
-
-			i++;
+			result.set(resultStart, points.get(start));
+			if (end - start > 1 && result.size() - resultStart == 1)
+				result.add(points.get(end - 1));
+			else
+				result.set(result.size() - 1, points.get(end - 1));
+			start = end;
 		}
+		return result;
 	}
-
-	/**
-	 * Aggregates points sharing the same pixel value in x-direction (temporal
-	 * domain)
-	 * 
-	 * @param targetTimeSeriesScreenData
-	 */
-	public static final List<Point2D> calculateScreenDataAggregation(final List<Point2D> targetTimeSeriesScreenData) {
-
-		List<Point2D> aggregatedScreenData = new ArrayList<>();
-
-		int i = 0;
-
-		List<Double> valuesX = null;
-		List<Double> valuesY = null;
-
-		while (i < targetTimeSeriesScreenData.size()) {
-			if (valuesX == null) {
-				// start new test series at a new x location
-				valuesX = new ArrayList<>();
-				valuesX.add(targetTimeSeriesScreenData.get(i).getX());
-				valuesY = new ArrayList<>();
-				valuesY.add(targetTimeSeriesScreenData.get(i).getY());
-			} else if (valuesX.get(0) + 1 > targetTimeSeriesScreenData.get(i).getX()) {
-				// add value to the current aggregation
-				valuesX.add(targetTimeSeriesScreenData.get(i).getX());
-				valuesY.add(targetTimeSeriesScreenData.get(i).getY());
-			}
-
-			if (i + 1 == targetTimeSeriesScreenData.size()
-					|| valuesX.get(0) + 1 < targetTimeSeriesScreenData.get(i + 1).getX()) {
-
-				// aggregation phase ended. check whether aggregation data is available
-				if (valuesY.size() > 1) {
-					double valueX = MathFunctions.getMean(valuesX);
-					double valueY = MathFunctions.getMean(valuesY);
-					aggregatedScreenData.add(new Point2D.Double(valueX, valueY));
-				} else {
-					aggregatedScreenData.add(targetTimeSeriesScreenData.get(i));
-				}
-
-				// in any case: reset aggregation containers
-				valuesX = null;
-				valuesY = null;
-			}
-
-			i++;
-		}
-
-		// The first/last aggregated point must stay exactly the series' true
-		// first/last screen position, not a cluster mean -- otherwise, whenever
-		// several trailing points land within one pixel of each other (routine
-		// for any reasonably dense series), the emitted "last" point sits short
-		// of chartRect.getMaxX(), and FillAreaTools' own right-edge handling
-		// never gets a point that actually reaches the edge to work with. That
-		// left a triangular unfilled gap at the chart's right edge, distinct
-		// from (and upstream of) the boundary comparison FillAreaTools itself
-		// already handles correctly.
-		if (!aggregatedScreenData.isEmpty() && !targetTimeSeriesScreenData.isEmpty()) {
-			aggregatedScreenData.set(0, targetTimeSeriesScreenData.get(0));
-			aggregatedScreenData.set(aggregatedScreenData.size() - 1,
-					targetTimeSeriesScreenData.get(targetTimeSeriesScreenData.size() - 1));
-		}
-
-		return aggregatedScreenData;
-	}
-
 }

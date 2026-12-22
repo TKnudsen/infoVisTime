@@ -15,7 +15,7 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
 /**
  * <p>
  * A {@link TimeSeriesPainter} for a main series accompanied by a lower-bound
- * and upper-bound series of the same length (e.g. a confidence interval or
+ * and upper-bound series aligned by timestamp (e.g. a confidence interval or
  * forecast range), drawn by subclasses in {@link #drawLowerBound}/
  * {@link #drawUpperBound}.
  * </p>
@@ -35,8 +35,8 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
  */
 public abstract class ValueUncertaintyRangePainter extends TimeSeriesPainter {
 
-	private final ITimeSeries<? extends Double> lowerBound;
-	private final ITimeSeries<? extends Double> upperBound;
+	protected final ITimeSeries<? extends Double> lowerBound;
+	protected final ITimeSeries<? extends Double> upperBound;
 
 	protected List<Point2D> lowerBoundPoints;
 	protected List<Point2D> upperBoundPoints;
@@ -50,11 +50,6 @@ public abstract class ValueUncertaintyRangePainter extends TimeSeriesPainter {
 
 		Objects.requireNonNull(lowerBound, "lowerBound must not be null");
 		Objects.requireNonNull(upperBound, "upperBound must not be null");
-
-		if (timeSeries.size() != lowerBound.size())
-			throw new IllegalArgumentException("ValueUncertaintyRangePainter: time series have different sizes");
-		if (timeSeries.size() != upperBound.size())
-			throw new IllegalArgumentException("ValueUncertaintyRangePainter: time series have different sizes");
 
 		this.lowerBound = lowerBound;
 		this.upperBound = upperBound;
@@ -72,8 +67,8 @@ public abstract class ValueUncertaintyRangePainter extends TimeSeriesPainter {
 	}
 
 	@Override
-	public void draw(Graphics2D g2) {
-		super.draw(g2);
+	public void drawChart(Graphics2D g2, boolean drawPath, boolean drawDots) {
+		super.drawChart(g2, drawPath, drawDots);
 
 		drawLowerBound(g2);
 		drawUpperBound(g2);

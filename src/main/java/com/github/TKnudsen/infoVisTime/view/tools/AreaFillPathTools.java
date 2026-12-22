@@ -1,10 +1,12 @@
 package com.github.TKnudsen.infoVisTime.view.tools;
 
+import java.awt.geom.Area;
 import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
+import com.github.TKnudsen.infoVisTime.view.viewTransformation.ViewTransformationTools;
 
 /**
  * Builds a filled {@link Path2D} between two screen-mapped series, or between
@@ -30,6 +32,17 @@ public final class AreaFillPathTools {
 			Rectangle2D rectangleBounds) {
 
 		Path2D path = new Path2D.Double();
+		if (lowerPoints.isEmpty() || upperPoints.isEmpty())
+			return path;
+		if (lowerPoints.stream().anyMatch(p -> !ViewTransformationTools.isFinitePoint(p))
+				|| upperPoints.stream().anyMatch(p -> !ViewTransformationTools.isFinitePoint(p))) {
+			List<Point2D> lower = lowerPoints.stream().filter(ViewTransformationTools::isFinitePoint).toList();
+			List<Point2D> upper = upperPoints.stream().filter(ViewTransformationTools::isFinitePoint).toList();
+			Area area = new Area(createAreaFillPath(lower, upper, rectangleBounds));
+			area.intersect(continuousCoverage(lowerPoints, rectangleBounds));
+			area.intersect(continuousCoverage(upperPoints, rectangleBounds));
+			return new Path2D.Double(area);
+		}
 
 		path.moveTo(lowerPoints.get(0).getX(), Math.min(rectangleBounds.getMaxY(),
 				Math.max(lowerPoints.get(0).getY(), rectangleBounds.getMinY())));
@@ -44,6 +57,19 @@ public final class AreaFillPathTools {
 		path.closePath();
 
 		return path;
+	}
+
+	/** Limits fills to intervals between adjacent finite observations on each boundary. */
+	private static Area continuousCoverage(List<Point2D> points, Rectangle2D bounds) {
+		Area coverage = new Area();
+		for (int i = 1; i < points.size(); i++) {
+			Point2D before = points.get(i - 1);
+			Point2D after = points.get(i);
+			if (ViewTransformationTools.isFinitePoint(before) && ViewTransformationTools.isFinitePoint(after))
+				coverage.add(new Area(new Rectangle2D.Double(Math.min(before.getX(), after.getX()), bounds.getMinY(),
+						Math.abs(after.getX() - before.getX()), bounds.getHeight())));
+		}
+		return coverage;
 	}
 
 	/**
