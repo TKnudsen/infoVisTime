@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: >-
+  If you use infoVisTime, please cite this software using the metadata below.
+type: software
+title: "infoVisTime: A Java Library for Time-Oriented Information Visualization"
+version: "0.1.0"
+authors:
+  - family-names: "Bernard"
+    given-names: "Juergen"
+  - name: "infoVisTime contributors"
+abstract: >-
+  infoVisTime is a Java library for time-oriented information visualization. It
+  provides reusable time-axis painters, duration and interval painters, and
+  time-series chart painters -- including univariate, bundle, uncertainty-band,
+  horizon-graph, box-plot, and stacked-area charts -- built on Java2D and Swing.
+  The library builds on infoVis and consumes timeSeries data.
+license: Apache-2.0
+repository-code: "https://github.com/TKnudsen/infoVisTime"
+url: "https://github.com/TKnudsen/infoVisTime"
+keywords:
+  - Java
+  - information visualization
+  - visual analytics
+  - time series
+  - temporal data
+  - charts
+  - Swing
+  - research software

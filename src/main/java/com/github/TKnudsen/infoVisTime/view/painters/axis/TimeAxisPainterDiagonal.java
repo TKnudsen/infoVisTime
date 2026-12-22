@@ -99,7 +99,9 @@ public class TimeAxisPainterDiagonal extends AbstractTimeAxisPainter implements 
 							* (getRectangle().getHeight() - spaceHightBetweenAxisAndLegend)) && string.length() > 0)
 						string = string.substring(0, string.length() - 1);
 
-				// what a hack...
+				// Position the rotated label relative to its tick. The empirical factors
+				// (0.80 / 0.88) nudge the anchor so angled text lines up visually with the
+				// tick rather than at the raw text bounding box.
 				double xOffset = 0;
 				double yOffset = spaceHightBetweenAxisAndLegend;
 				if (angle == 0) {

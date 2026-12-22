@@ -177,9 +177,9 @@ public class ImportantTimeStampsPainter extends AbstractTimeAxisPainter {
 				// second, paint-time collision check via paintAxisOnTwoRows. This is a
 				// conservative pre-filter so a mostly-clean single-row axis doesn't
 				// carry obviously-too-dense candidate markers into that later check.
-				// Previously this only ever dropped EVEN-numbered labels (a hack that
-				// only makes sense for YEARS) against a flat 20px threshold that never
-				// looked at the label's actual length.
+				// The width-based estimate below replaces an earlier rule that dropped
+				// every even-numbered label against a flat 20px threshold; that rule only
+				// made sense for year labels and ignored the label's actual length.
 				double estimatedLabelWidth = Math.max(formatted.length(), 4) * 8.0;
 				double left = minPixel + x - estimatedLabelWidth / 2.0;
 				double right = minPixel + x + estimatedLabelWidth / 2.0;

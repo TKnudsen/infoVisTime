@@ -344,7 +344,8 @@ public abstract class AbstractTimeIntervalsPainter extends XAxisNumericalChartPa
 			drawMedianLines(g2);
 		}
 
-		if (isDrawOutline()) // TODO needs improvement
+		// Outline is drawn in a fixed color; mainly useful for debugging layout.
+		if (isDrawOutline())
 			DisplayTools.drawRectangle(g2, innerRectangle, Color.GREEN);
 
 		g2.setColor(c);
