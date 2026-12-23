@@ -7,6 +7,18 @@ import java.util.Random;
 import com.github.TKnudsen.ComplexDataObject.data.time.TimeInterval;
 import com.github.TKnudsen.infoVis.view.frames.SVGFrameTools;
 
+/**
+ * <p>
+ * Manual visual tester for the time-interval painters in
+ * {@code com.github.TKnudsen.infoVisTime.view.painters.interval}. Generates a set
+ * of random {@link TimeInterval}s across a fixed temporal span and renders them in
+ * an infoVis {@code SVGFrame}, so interval placement, extent and overlap rendering
+ * can be eyeballed at a glance. Run its {@code main} method directly.
+ * </p>
+ *
+ * @version 1.0
+ * @since 2026
+ */
 public class TimeIntervalsPaintersTester {
 	private static int start = 0;
 	private static int end = 1_000_000_000;
